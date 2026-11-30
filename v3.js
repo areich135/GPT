@@ -45,12 +45,26 @@
     state.favorites=new Set([...lists.favorites.values()].map(item=>item.id));
     renderProducts();
   }
+  function addItems(type,items){
+    const list=lists[type];
+    if(!list)return 0;
+    const previousSize=list.size;
+    for(const item of items){
+      if(item&&!list.has(item.key))list.set(item.key,{...item});
+    }
+    const count=list.size-previousSize;
+    if(count)refresh();
+    return count;
+  }
   function add(type,item){
     if(!item || !lists[type])return;
-    if(lists[type].has(item.key)){toast('Dieser Artikel ist bereits auf der Liste.');return}
-    lists[type].set(item.key,{...item});refresh();
+    if(!addItems(type,[item])){toast('Dieser Artikel ist bereits auf der Liste.');return}
     toast(`${item.name} ${type==='favorites'?'auf der Merkliste gespeichert':type==='sample'?'zur Musterliste hinzugefügt':'zur Angebotsliste hinzugefügt'}.`);
   }
+  window.TEKUSelectionLists={
+    addVariants:(type,variants)=>addItems(type,variants.map(({id,variantIndex})=>snapshot(id,variantIndex))),
+    hasVariant:(type,{id,variantIndex})=>added(type,snapshot(id,variantIndex))
+  };
   function findEntry(key){return Object.values(lists).map(list=>list.get(key)).find(Boolean)}
   function showSelection(type){
     if($('#modal').open)closeModal();

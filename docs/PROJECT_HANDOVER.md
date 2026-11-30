@@ -1,7 +1,7 @@
 # TEKU Website – verbindliche Übergabe für die Clickdummys
 
-**Dokumentrevision:** 19 · **Stand:** 26.11.2026
-**Ausgangsbasis dieser Änderung:** e162572; aktuelle Änderungen siehe README-Changelog
+**Dokumentrevision:** 20 · **Stand:** 30.11.2026
+**Ausgangsbasis dieser Änderung:** 1b39c03; aktuelle Änderungen siehe README-Changelog
 **Repository:** https://github.com/areich135/GPT · **Arbeitsbranch:** main
 
 Diese Übergabe soll einen neuen Chat arbeitsfähig machen, ohne den gesamten alten Verlauf zu laden. Sie beschreibt den freigegebenen Stand, die bewussten Unterschiede zwischen den Produktbereichen und die Grenzen des Dummys. Vor jeder Aufgabe den aktuellen Remote-Stand prüfen: Eine im ChatGPT-Projekt hochgeladene Kopie kann älter sein als die Datei im Repository.
@@ -38,7 +38,7 @@ Keine erfundenen Produktdaten, Patenttexte, Siegel, Bilder, Verkaufsargumente od
 | Rundtöpfe, Serie VCG | V12 | Repository-Stamm | https://areich135.github.io/GPT/?version=v12 |
 | Anzuchtpaletten, Serie BP | V6 | bp/ | https://areich135.github.io/GPT/bp/?version=v6 |
 | Transport- und Kulturtrays, Serie ST | V1 | st/ | https://areich135.github.io/GPT/st/?version=v1 |
-| Ampeln, Serie MAO | V1 | mao/ | https://areich135.github.io/GPT/mao/?version=v1 |
+| Ampeln, Serie MAO | V2 | mao/ | https://areich135.github.io/GPT/mao/?version=v2 |
 | Untersetzer, Serie MUK | V1 | muk/ | https://areich135.github.io/GPT/muk/?version=v1 |
 | Hänger MHB/MHI/A | V1 | mhb/ | https://areich135.github.io/GPT/mhb/?version=v1 |
 | Stockhalter, Serie SH | V1 | sh/ | https://areich135.github.io/GPT/sh/?version=v1 |
@@ -47,6 +47,8 @@ Keine erfundenen Produktdaten, Patenttexte, Siegel, Bilder, Verkaufsargumente od
 Der Umschalter hat acht getrennte Kategorien. SH und STG ergänzen seit 26.11.2026 die bisherigen sechs Bereiche. ST V1 ist ein eigener Datenbestand und eine eigene Seite. GP ist nicht umgesetzt. BP nicht als Tray-Sortiment umdeuten.
 
 Frühere Rundtopf-Stände V1–V11 liegen unter versions/v1/ bis versions/v11/. Frühere BP-Stände V1–V5 liegen unter bp/versions/. Die aktuellen Stände liegen gerade nicht unter versions/v12/ oder bp/versions/v6/. Die Zuordnung steuert version-switch.js.
+
+MAO V1 liegt unter `mao/v1.html` auf derselben Verzeichnisebene wie V2, damit die relativen Daten-, Asset- und Skriptpfade erhalten bleiben. Bisherige Links wie `mao/?version=v1#article-3` werden einschließlich Artikelanker auf die V1 umgeleitet.
 
 **Versionsregeln:**
 
@@ -395,11 +397,13 @@ Filterreihenfolge gemäß Vertriebsumfrage: Abmessungen Tray, Töpfe pro Tray, C
 
 „Passende Töpfe“ verwendet ausschließlich `p.fitting` des gewählten ST-Artikels; maximal fünf nebeneinander, seitliche blaue Winkel, exakt ein Produkt pro Klick, Füllbalken ab links, Anfang/Ende deaktiviert. Ein Produkt: voller Balken, beide Pfeile aus. Original-Produktlinks öffnen sich in neuem Tab. Hero/Zoom nutzen das jeweilige Quellfoto. Seit 17.11. ergänzt eine ausdrücklich als Serienillustration gekennzeichnete originale Bodendetail-Illustration die Galerie und die technischen Daten; sie ist kein artikelgenaues ST-Bodenfoto. Die originale Etikettenschlitz-Illustration erscheint nur bei ST 2840 / ST 3156, ebenso der Sternchenhinweis „Mit Etikettenschlitz“. Diese Reihen nennt die Originalseite (erneut geprüft 17.11.); die endgültige SKU-Zuordnung durch TEKU/PIM bleibt abzustimmen. Keine Etikettenschlitzgrößen ergänzen. Vorteilsbilder und Texte berücksichtigen die Quellunterschiede Standard/B/D und die Etikettenaufnahmen bestimmter Modelle.
 
-### 9.2 MAO, MUK und Hänger V1
+### 9.2 MAO V2, MUK V1 und Hänger V1
 
 Vollständige Datenkarte und geprüfte Katalogzuordnungen stehen in `accessories/SOURCE.md`. Gemeinsamer Renderer `accessories/app.js`, Styles und zusätzliche auswählbare Zubehörartikel in `accessories/catalog.js`; Bereichsdateien `mao/`, `muk/`, `mhb/` laden ihre eigenen 5/2/4 Artikel mit 38/4/34 Varianten. Nur geprüfte Kompatibilitäten zeigen; MUK passt laut Katalog zu MAK, nicht belegt zu MAO. MHI 38/45 sind für MAO 25/27 aufgeführt. Fehlende weitere Fotos/Links nicht erfinden. Aktuelle Web-Verpackungswerte haben Vorrang vor abweichenden Katalogzahlen. Hakenmaß im Quellwert mm; Anzeige cm/inch, Erklärung mit Originalpiktogramm. Hänger haben keinen Stellflächenrechner. Bestehende Anfrage bleibt simuliert und seitenbezogen. Seit 20.11. folgen SKU-Bilder, Titel und vertikale Icon-/Wert-/Einheitenspalten dem Rundtopfmuster, mit zwei Spalten für Hänger. Die Bildspalte ist größer; die drei Detailbereiche und Anfragen brechen bei schmalen Karten in eigene Zeilen um. Maßeinheitenwechsel aktualisiert die gestapelten Werte im bestehenden DOM. Nur aktuelle Seiten laden diese Anpassungen.
 
 Die Variantenkacheln rahmen die vollständige Ausführung einschließlich Auswahlstatus, Bestellnummer, Merkliste und vorhandener Siegel ein. „Passende Ampeln“, „Passende Hänger“ und „Passende Untersetzer“ zeigen einzelne Karten und Gruppen bis drei Produkte mittig mit kompakten Anfragebuttons. Größere Gruppen verwenden weiterhin das Karussell. Die Querverweise unter den Produktgruppen sind entfernt.
+
+MAO V2 öffnet „Passendes Zubehör“ bei MAO 25/27 als nativen Dialog. MHI 38/45 verwenden die katalogbelegte Zuordnung aus dem MAO-Artikel. Der Dialog übernimmt die ausgewählte Ampelvariante und bevorzugt dieselbe Farbbezeichnung beim Hänger. Originalfoto, Bestellnummer und Maße folgen der konkreten Hängervariante. MUK 25 wird nur für MAO 25 als optionale Demo-Zuordnung gezeigt. Seine Farbe wird vorbelegt, der Hänger ist initial für die Übernahme ausgewählt. Ampel und Demo-Untersetzer lassen sich separat aktivieren. Die drei Aktionen übernehmen alle angehakten Artikel und Farbvarianten in die vorhandenen Listen.
 
 BP/ST zeigen Bodenbilder im Kreis und den gleichen umschaltbaren Bilddialog wie VCG. ST bleibt mangels PIM-Foto ausdrücklich Serienillustration. Verpackungsdaten aller aktuellen Bereiche folgen dem zeilenweisen Rundtopfmuster; Maßeinheit-Icon wird nach jedem Filteraufbau gesetzt.
 
@@ -426,6 +430,7 @@ Die neun STG-Artikel und 44 Zuordnungen bilden den Stand der deutschen Produktse
 |---|---|---|
 | Aktuelle Bildkomposition, Dialog, Boden-Kreis und Verpackungszeilen | product-details.js, product-details.css; assets/technical-composites/ | Alle aktuellen Bereiche; als letzte Dateien laden |
 | MAO/MUK/Hänger/SH/STG | accessories/app.js, catalog.js, styles.css, SOURCE.md; data.js im jeweiligen Bereich | Gemeinsame Listen/Anfrage, product-details.js, version-switch.js |
+| MAO V2 Zubehörauswahl | mao/cross-selling.js, mao/cross-selling.css | Opt-in am MAO-V2-Body; Mehrfachübernahme über v3.js |
 | November-Gestaltung, Icons, Neuheiten und Bildadapter | design-review.js, design-review.css; assets/filter-unit.svg | Zuletzt in allen drei aktuellen HTML-Dateien geladen; Archive unverändert |
 | Bereiche/Versionsauswahl | version-switch.js; index.html, bp/index.html, st/index.html | Aktuell + Archive |
 | cm/inch-Anzeige | measurements.js (VCG), rectangular-measurements.js (BP/ST), measurements.css | Aktuelle Seiten; Quelldaten/Filterwerte und Archive erhalten |
@@ -445,7 +450,7 @@ Die neun STG-Artikel und 44 Zuordnungen bilden den Stand der deutschen Produktse
 | Aktuelle Beschriftung / SKU-begrenzte Scrollspalten | latest.js, bp/app.js, st/app.js, catalog-update.js, catalog-update.css | Alle drei aktuellen Bereiche; Filter und Listen in Hosts; Archive unabhängig |
 | SVG-Anordnungsanimation | space-calculator/diagram-motion.js | Beide aktuellen Rechnerkomponenten |
 | Modal/CTA/Seitenadapter | space-calculator/integration.js, modal.css | Beide Geometrien und drei aktuelle index.html |
-| Archivierung | versions/ bzw. bp/versions/ | Relative Pfade und Umschalter |
+| Archivierung | versions/, bp/versions/, mao/v1.html | Relative Pfade und Umschalter |
 | Prüfnachweise | tests/ und die Fachdokumente | Historische Prüfungen nicht als neue ausgeben |
 
 **Ladereihenfolge ist Teil der Funktion.** Das Projekt verwendet globale Funktionen, die spätere Skripte dekorieren/überschreiben. renderProducts, renderRow, renderDetail und die Collapse-Setter nicht isoliert neu definieren, ohne vorhandene Wrapper zu berücksichtigen.

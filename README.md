@@ -6,7 +6,7 @@ Die Kopfzeile führt zu acht Produktbereichen.
 - **Anzuchtpaletten / BP:** V6 mit 20 Artikeln, eigenem Rechteckrechner und animiertem Ausrichtungswechsel; V1–V5 bleiben erreichbar. Plug-, Tray- und Zellmaße sind separat benannt.
 - **Trays / ST:** V1 mit 30 Transport- und Kulturtrays, eigenen Filtern, CC-Lagen-Werten und passenden Töpfen.
 
-- **Ampeln / MAO:** V1 mit 5 Artikeln, 38 Varianten und zugeordneten Hängern.
+- **Ampeln / MAO:** V2 mit 5 Artikeln, 38 Varianten und Zubehörauswahl im Dialog. V1 bleibt über den Versionsumschalter erreichbar.
 - **Untersetzer / MUK:** V1 mit 2 Artikeln, 4 Varianten und katalogbelegten MAK-Zuordnungen.
 - **Hänger / MHB, MHI, A:** V1 mit 4 Artikeln, 34 Varianten und Erklärung des Haken-Durchmessers.
 - **Stockhalter / SH:** V1 mit SH 17 und SH 19, Verpackungsdaten und je sechs Rundtopfkacheln.
@@ -20,7 +20,8 @@ Alle aktuellen Entwürfe enthalten die rechten Listen für Muster, Angebote und 
 - [ST-Quellen und Datenzuordnung](st/SOURCE.md)
 - [Quellen, Datenzuordnung und tatsächliche Prüfungen](docs/sources-2026-10-22.md)
 
-- [Ampeln MAO V1 öffnen](https://areich135.github.io/GPT/mao/?version=v1)
+- [Ampeln MAO V2 öffnen](https://areich135.github.io/GPT/mao/?version=v2#article-3)
+- [Ampeln MAO V1 öffnen](https://areich135.github.io/GPT/mao/v1.html?version=v1)
 - [Untersetzer MUK V1 öffnen](https://areich135.github.io/GPT/muk/?version=v1)
 - [Hänger V1 öffnen](https://areich135.github.io/GPT/mhb/?version=v1)
 - [Stockhalter SH V1 öffnen](https://areich135.github.io/GPT/sh/?version=v1)
@@ -28,6 +29,13 @@ Alle aktuellen Entwürfe enthalten die rechten Listen für Muster, Angebote und 
 - [Neue Serien: Quellen und Kompatibilitäten](accessories/SOURCE.md)
 
 ## Changelog
+
+### 30.11.2026 · Ampeln V2 mit Zubehörauswahl
+
+- Bei MAO 25 und MAO 27 öffnet „Passendes Zubehör“ einen Dialog mit MHI 38 und MHI 45. Die Ampelfarbe bestimmt die Vorauswahl. Modell oder Farbe wechseln, Originalbild, Maße und Bestellnummer prüfen und die gewünschte Kombination direkt auf die Muster-/Angebotsliste oder Merkliste setzen.
+- MAO 25 zeigt MUK 25 als optionalen, gekennzeichneten Demo-Untersetzer. Die Passung zu MAO 25 ist offen. Die Ampel lässt sich gemeinsam mit dem gewählten Zubehör vormerken.
+- Ampeln V1 bleibt als eigener Entwurf erreichbar. Die übrigen Produktbereiche behalten ihre Versionen und Ansichten.
+- Prüfung in Chromium bei 390, 768 und 1440 px. Farb- und Modellwechsel, Übernahme ohne Duplikate, alle drei Listen, Mengenfelder je Artikel, Dialogbedienung und Versionswechsel geprüft.
 
 ### 26.11.2026 · Stockhalter und Stützgitter V1
 

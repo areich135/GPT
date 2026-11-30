@@ -1,4 +1,4 @@
-# Ampeln, Untersetzer und Hänger – V1
+# Ampeln, Untersetzer und Hänger
 
 Abruf: 19.11.2026. Die bestehenden VCG-/BP-/ST-Komponenten bestimmen die Gestaltung (aus Repo-Code belegt). Neue Produktfakten stammen aus:
 
@@ -32,7 +32,9 @@ Der öffentliche Seitenextrakt enthält keine artikelbezogenen Zubehörlisten f�
 | MHI 45 | MAK 25, 27; MAO 25, 27 |
 | A 60 | TCA 30 |
 
-MUK ist **nicht** als passender MAO-Untersetzer belegt. Keine Kompatibilität allein aus einer gleichen Zahl im Namen ableiten: MUK 25 hat z. B. 17,3 cm Durchmesser. MAO zeigt deshalb den Bereich Untersetzer mit der fehlenden Zuordnung und einem Zugang zu MUK, ohne eine Passung zu behaupten. Für MAO 20/21/23 VOL ist aus diesen vier Hängern keine Zuordnung belegt.
+MUK ist **nicht** als passender MAO-Untersetzer belegt. Keine Kompatibilität allein aus einer gleichen Zahl im Namen ableiten: MUK 25 hat z. B. 17,3 cm Durchmesser. MAO V1 zeigt deshalb den Bereich Untersetzer mit der fehlenden Zuordnung und einem Zugang zu MUK, ohne eine Passung zu behaupten. Für MAO 20/21/23 VOL ist aus diesen vier Hängern keine Zuordnung belegt.
+
+MAO V2 nutzt für den Zubehördialog MHI 38 und MHI 45 aus derselben geprüften Zuordnung. Die [Produktseiten](https://www.poeppelmann.com/de/teku/produkte/mao-ampeln) und die [Zuordnung im deutschen TEKU-Katalog 2026, Seiten 64 und 66](https://static.poeppelmann.com/assets/712404/teku-katalog-de-2026.pdf) wurden am 30.11.2026 erneut abgeglichen. MUK 25 steht ausschließlich bei MAO 25 als sichtbare Demo-Zuordnung zur Verfügung. Maße, Farbvarianten und Fotos stammen aus dem MUK-Datenbestand. Die gemeinsame Aufnahme in eine simulierte Anfrage demonstriert den Ablauf. Die farbigen Schaltflächen dienen der Orientierung, die Vorschau zeigt das hinterlegte Originalfoto.
 
 Hänger/Untersetzer werden außerdem über ihre gemeinsam zugeordneten MAK-Ampeln verknüpft. Die Kacheln nennen ausdrücklich die Ampel, für die die Kombination gedacht ist; keine direkte Verbindung Hänger–Untersetzer oder pauschale MAO-Passung behaupten. Lokale Zubehörartikel können direkt in Muster-/Angebotsliste übernommen werden. Dafür hält `catalog.js` zusätzliche, getrennt indizierte Artikel bereit; sie erscheinen nicht als zusätzliche Haupttreffer. Listen bleiben wie bisher pro laufender Seite, ohne bereichsübergreifenden persistenten Warenkorb.
 

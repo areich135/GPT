@@ -5,7 +5,7 @@
   {base:'',label:'Rundtöpfe',code:'VCG',count:12},
   {base:'bp/',label:'Anzuchtpaletten',code:'BP',count:6},
   {base:'st/',label:'Trays',code:'ST',count:1},
-  {base:'mao/',label:'Ampeln',code:'MAO',count:1},
+  {base:'mao/',label:'Ampeln',code:'MAO',count:2,archives:{v1:'mao/v1.html'}},
   {base:'muk/',label:'Untersetzer',code:'MUK',count:1},
   {base:'mhb/',label:'Hänger',code:'MHB / MHI / A',count:1},
   {base:'sh/',label:'Stockhalter',code:'SH',count:1},
@@ -13,8 +13,9 @@
  ];
  const area=areas.find(a=>a.base&&location.pathname.startsWith(new URL(a.base,root).pathname))||areas[0];
  const versions=Array.from({length:area.count},(_,i)=>`v${i+1}`),latest=`v${area.count}`;
- const current=versions.slice(0,-1).find(v=>location.pathname.startsWith(new URL(`${area.base}versions/${v}/`,root).pathname))||latest;
- const target=v=>{const u=new URL(v===latest?(area.base||'./'):`${area.base}versions/${v}/`,root);u.searchParams.set('version',v);u.hash=location.hash;return u};
+ const archivePath=v=>area.archives?.[v]||`${area.base}versions/${v}/`;
+ const current=versions.slice(0,-1).find(v=>location.pathname.startsWith(new URL(archivePath(v),root).pathname))||latest;
+ const target=v=>{const u=new URL(v===latest?(area.base||'./'):archivePath(v),root);u.searchParams.set('version',v);u.hash=location.hash;return u};
  const requested=new URL(location.href).searchParams.get('version');
  if(versions.includes(requested)&&requested!==current){location.replace(target(requested));return}
  document.addEventListener('DOMContentLoaded',()=>{

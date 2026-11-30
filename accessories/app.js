@@ -104,9 +104,16 @@ function rowSections(p, expanded){
   ['fitting',fittingTitle,'assets/tray-konfigurator-pikto.svg'],
   ['packaging','Verpackungsdaten'],
  ]:[['technical','Technische Daten'],['variants','Varianten'],['fitting',fittingTitle]];
- return sections.map(([type,label,icon])=>`<button class="row-section-toggle" data-expand="${type}" data-id="${p.index}" aria-expanded="${expanded===type}" aria-controls="row-detail-${p.index}">
-  ${icon?`<img class="accessory-section-icon" src="../${icon}" alt="">`:''}<strong>${type==='packaging'?'Verpackungs<wbr>daten':escapeHTML(label)}</strong><span>${svg('arrow')}</span>
- </button>`).join('');
+ return sections.map(([type,label,icon])=>{
+  const dialog=type==='fitting'&&document.body.dataset.accessoryDialog;
+  const attributes=dialog
+    ? `data-open-accessory-dialog="${p.index}" aria-haspopup="dialog" aria-controls="${dialog}" ${p.fitting.length?'':'disabled'}`
+    : `data-expand="${type}" data-id="${p.index}" aria-expanded="${expanded===type}" aria-controls="row-detail-${p.index}"`;
+  const text=type==='packaging'?'Verpackungs<wbr>daten':dialog&&!p.fitting.length?'Zubehör nicht hinterlegt':escapeHTML(label);
+  return `<button class="row-section-toggle" ${attributes}>
+   ${icon?`<img class="accessory-section-icon" src="../${icon}" alt="">`:''}<strong>${text}</strong><span>${svg('arrow')}</span>
+  </button>`;
+ }).join('');
 }
 function renderRow(p){
  const expanded=state.expanded[p.index];
