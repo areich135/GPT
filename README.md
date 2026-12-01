@@ -15,6 +15,7 @@ Die Kopfzeile führt zu acht Produktdetail-Entwürfen und zur Kategorie Rundtöp
 
 Die aktuellen Produktdetail-Entwürfe enthalten die rechten Listen für Muster, Angebote und Merkliste. Anfragen werden nur simuliert. Der VCG-Stellflächenrechner berechnet die Stückzahl für Viereck- und Dreieckverband mit dem hinterlegten Durchmesser des gewählten VCG-Artikels.
 
+- [Startseite V1 öffnen](https://areich135.github.io/GPT/startseite/?version=v1)
 - [Kategorie Rundtöpfe V1 öffnen](https://areich135.github.io/GPT/kategorie-rundtoepfe/?version=v1)
 - [Rundtöpfe V12 öffnen](https://areich135.github.io/GPT/?version=v12)
 - [Anzuchtpaletten BP V6 öffnen](https://areich135.github.io/GPT/bp/?version=v6)
@@ -31,6 +32,13 @@ Die aktuellen Produktdetail-Entwürfe enthalten die rechten Listen für Muster, 
 - [Neue Serien: Quellen und Kompatibilitäten](accessories/SOURCE.md)
 
 ## Changelog
+
+### 01.12.2026 · Startseite V1 und quadratische Serienköpfe
+
+- [Startseite V1](https://areich135.github.io/GPT/startseite/?version=v1) ergänzt die Journey mit Gretas Hero, sechs Kategorieeinstiegen und gruppierter Seriensuche. „Rundtöpfe“ zeigt die gesamte Kategorie. „VCG“ plus „Suchen“ öffnet dieselbe Kategorie mit der abwählbaren Serienauswahl.
+- Filter aus der Kategorie werden beim Wechsel zu VCG V12 wie bisher auf Artikelebene übernommen. Die weiteren Kategorie-Kacheln führen zu den offiziellen TEKU-Kategorien.
+- Beide weißen Serienkarten sind auf allen acht aktuellen Detailseiten gleich groß und quadratisch. Der Marketingtext läuft in kleinerer Schrift, VCG ist zusätzlich gekürzt. Bei schmaler Ansicht stehen die Karten untereinander.
+- In Chromium geprüft: beide Kategorieeinstiege, Tastaturbedienung der Seriensuche und Filterübergabe bis VCG 12. Die Serienkarten wurden auf allen acht Detailseiten bei neun Breiten von 320 bis 1920 px vermessen und auf Textüberlauf geprüft.
 
 ### 01.12.2026 · Kategorie V1 nach Greta und Übergang zu VCG
 

@@ -3,7 +3,7 @@
 window.TEKUSeriesMarketing = {
   VCG: {
     title: 'VCG Rundtöpfe für effiziente Kulturabläufe',
-    text: 'Die tiefgezogenen Rundtöpfe der Serie VCG von Pöppelmann TEKU unterstützen Sie bei der professionellen Aufzucht und beim sicheren Verkauf Ihrer Pflanzen. Ihre auf den Produktionsalltag abgestimmte 5°-Geometrie ermöglicht eine zuverlässige Maschinengängigkeit und trägt damit zu zügigen, planbaren Arbeitsabläufen im Erwerbsgartenbau bei. Der ausgeformte Rand erleichtert die Handhabung beim Topfen, Transportieren und Bereitstellen der Kulturen. Zugleich nimmt der Pflanztopf die Kulturpflanze sicher auf und schützt den Wurzelbereich während der Aufzucht. Das verwendete Polypropylen verbindet ein geringes Gewicht mit der für den betrieblichen Einsatz erforderlichen Gebrauchstauglichkeit. Dank der guten Lieferfähigkeit von Pöppelmann TEKU können Sie die Serie VCG auch in arbeitsintensiven Saisonphasen verlässlich in Ihre Beschaffung einplanen.',
+    text: 'Die tiefgezogenen VCG-Rundtöpfe von Pöppelmann TEKU unterstützen Sie bei der professionellen Aufzucht und dem Verkauf Ihrer Pflanzen. Die 5°-Geometrie ermöglicht eine zuverlässige maschinelle Verarbeitung. Der ausgeformte Rand erleichtert das Topfen, den Transport und das Bereitstellen. Dank guter Lieferfähigkeit lässt sich die Serie auch in der Hochsaison verlässlich einplanen.',
     benefits: [
       '5°-Topfgeometrie für zuverlässige maschinelle Verarbeitung',
       'Praktische Handhabung bei Aufzucht, Transport und Verkauf',

@@ -451,3 +451,26 @@ button { padding: 0; border: 0; color: inherit; background: none; cursor: pointe
 @media (max-width: 350px) {
   .result-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.result-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 12px;
+}
+
+.selected-series {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+  margin-bottom: 8px;
+  padding: 3px 10px;
+  border: 1px solid #fff9;
+  border-radius: 99px;
+  color: #fff;
+  font-size: 13px;
+}
+
+.selected-series:hover { background: #ffffff24; }
+.selected-series:focus-visible { outline-color: #fff; }

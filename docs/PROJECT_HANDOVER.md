@@ -1,7 +1,7 @@
 # TEKU Website – verbindliche Übergabe für die Clickdummys
 
-**Dokumentrevision:** 22 · **Stand:** 01.12.2026
-**Ausgangsbasis dieser Änderung:** cf6f777; aktuelle Änderungen siehe README-Changelog
+**Dokumentrevision:** 23 · **Stand:** 01.12.2026
+**Ausgangsbasis dieser Änderung:** 9324002; aktuelle Änderungen siehe README-Changelog
 **Repository:** https://github.com/areich135/GPT · **Arbeitsbranch:** main
 
 Diese Übergabe soll einen neuen Chat arbeitsfähig machen, ohne den gesamten alten Verlauf zu laden. Sie beschreibt den freigegebenen Stand, die bewussten Unterschiede zwischen den Produktbereichen und die Grenzen des Dummys. Vor jeder Aufgabe den aktuellen Remote-Stand prüfen: Eine im ChatGPT-Projekt hochgeladene Kopie kann älter sein als die Datei im Repository.
@@ -35,6 +35,7 @@ Keine erfundenen Produktdaten, Patenttexte, Siegel, Bilder, Verkaufsargumente od
 
 | Bereich | Aktueller Stand | Aktuelle Dateien | Öffentlicher Einstieg |
 |---|---|---|---|
+| Startseite | V1 | startseite/ | https://areich135.github.io/GPT/startseite/?version=v1 |
 | Kategorie Rundtöpfe | V1 | kategorie-rundtoepfe/ | https://areich135.github.io/GPT/kategorie-rundtoepfe/?version=v1 |
 | Rundtöpfe, Serie VCG | V12 | Repository-Stamm | https://areich135.github.io/GPT/?version=v12 |
 | Anzuchtpaletten, Serie BP | V6 | bp/ | https://areich135.github.io/GPT/bp/?version=v6 |
@@ -45,7 +46,7 @@ Keine erfundenen Produktdaten, Patenttexte, Siegel, Bilder, Verkaufsargumente od
 | Stockhalter, Serie SH | V1 | sh/ | https://areich135.github.io/GPT/sh/?version=v1 |
 | Stützgitter, Serie STG | V1 | stg/ | https://areich135.github.io/GPT/stg/?version=v1 |
 
-Der Umschalter hat acht Produktdetail-Entwürfe und den eigenen Reiter „Kategorie Rundtöpfe“. Die Kategorie V1 zeigt 19 Serien nach Gretas 100-%-Screenshots. Sie öffnet VCG V12 im Variantenbereich mit der gewählten Filterkombination und Maßeinheit. Dort erscheinen nur passende Artikel. Die grünen Punkte zeigen die übernommenen Filtergruppen. Der direkte VCG-Aufruf verwendet weiterhin seine bisherigen Standardfilter. ST V1 ist ein eigener Datenbestand und eine eigene Seite. GP ist nicht umgesetzt. BP nicht als Tray-Sortiment umdeuten.
+Der Umschalter hat acht Produktdetail-Entwürfe, „Startseite“ und „Kategorie Rundtöpfe“. Die Startseite bietet sechs Kategorie-Kacheln und die Seriensuche mit VCG, VCH / VCK, VCL, MAK und MAO. Die drei Rundtopfserien öffnen die Kategorie mit einem abwählbaren Serienfilter (`?serie=…`). Die Rundtöpfe-Kachel öffnet die vollständige Kategorie. Die übrigen Kategorie-Kacheln verlinken auf die TEKU-Website. Die Kategorie V1 zeigt 19 Serien nach Gretas 100-%-Screenshots. Sie öffnet VCG V12 im Variantenbereich mit der gewählten Filterkombination und Maßeinheit. Dort erscheinen nur passende Artikel. Die grünen Punkte zeigen die übernommenen Filtergruppen. Der direkte VCG-Aufruf verwendet weiterhin seine bisherigen Standardfilter. ST V1 ist ein eigener Datenbestand und eine eigene Seite. GP ist nicht umgesetzt. BP nicht als Tray-Sortiment umdeuten.
 
 Frühere Rundtopf-Stände V1–V11 liegen unter versions/v1/ bis versions/v11/. Frühere BP-Stände V1–V5 liegen unter bp/versions/. Die aktuellen Stände liegen gerade nicht unter versions/v12/ oder bp/versions/v6/. Die Zuordnung steuert version-switch.js.
 
@@ -416,11 +417,11 @@ Die neun STG-Artikel und 44 Zuordnungen bilden den Stand der deutschen Produktse
 
 ### 9.4 Serienköpfe und Marketingquellen
 
-`series-marketing.js` enthält den bereitgestellten VCG-Text und eigene B2B-Texte für die übrigen sieben aktuellen Produktseiten. Die Auswahl erfolgt über `data-series-marketing`. `product-details.js` hält die Startbilder und den Zustand des Serienkarussells unabhängig vom SKU-Zustand. Der technische Bilddialog verwendet weiterhin das Bild und die verfügbaren Details des angeklickten Artikels. BP und ST zeigen die vorhandene Bodenansicht als Kreis und öffnen die Produktansicht beim Klick auf das Hauptbild. ST-Bodendetails bleiben als Serienillustration gekennzeichnet.
+`series-marketing.js` enthält den auf Wunsch gekürzten VCG-Text und eigene B2B-Texte für die übrigen sieben aktuellen Produktseiten. Die zwei weißen Serienkarten haben die gleiche quadratische Geometrie, auch wenn sie in schmalen Viewports untereinander stehen. Die Auswahl erfolgt über `data-series-marketing`. `product-details.js` hält die Startbilder und den Zustand des Serienkarussells unabhängig vom SKU-Zustand. Der technische Bilddialog verwendet weiterhin das Bild und die verfügbaren Details des angeklickten Artikels. BP und ST zeigen die vorhandene Bodenansicht als Kreis und öffnen die Produktansicht beim Klick auf das Hauptbild. ST-Bodendetails bleiben als Serienillustration gekennzeichnet.
 
 | Serie | Quellen der Marketingaussagen |
 |---|---|
-| VCG | Bereitgestellter Text vom 01.12.2026 |
+| VCG | Bereitgestellter Text vom 01.12.2026, kompakt redigiert |
 | BP | [Produktseite BP](https://www.poeppelmann.com/de/teku/produkte/bp-jungpflanzen-und-baumschulpaletten) und TEKU-Katalog 2026, Seiten 102–104, 109 |
 | ST | [Produktseite ST](https://www.poeppelmann.com/de/teku/produkte/st-transport-und-kulturtrays) |
 | MAO | [Produktseite MAO](https://www.poeppelmann.com/de/teku/produkte/mao-ampeln) und TEKU-Katalog 2026, Seiten 66 und 123 |
@@ -430,6 +431,10 @@ Die neun STG-Artikel und 44 Zuordnungen bilden den Stand der deutschen Produktse
 | STG | [Produktseite STG](https://www.poeppelmann.com/de/teku/produkte/stg-stuetzgitter) |
 
 [Katalog TEKU 2026](https://static.poeppelmann.com/assets/712404/teku-katalog-de-2026.pdf).
+
+### 9.5 Startseite V1
+
+Gestaltung, Kategorie-Fotos und TASPO-Partnerlogo stammen aus den vier gelieferten Startseiten-Screenshots von Greta (01.12.2026). Der Hero verwendet [das Originalfoto von Pöppelmann](https://static.poeppelmann.com/assets/712276/teku-innovation-performance-header.webp) mit Eigenformat für Desktop und Mobil. Der Kataloglink verweist auf den offiziellen TEKU-Katalog 2026. Bilder und die Auswahl der Rundtopfserien nutzen die bekannten Assets des Entwurfs. MAO verweist auf den lokalen V2-Entwurf, MAK auf die öffentliche Produktseite.
 
 ## 10. Fehlende Funktionen und noch offene Arbeit
 
@@ -450,6 +455,7 @@ Die neun STG-Artikel und 44 Zuordnungen bilden den Stand der deutschen Produktse
 | MAO/MUK/Hänger/SH/STG | accessories/app.js, catalog.js, styles.css, SOURCE.md; data.js im jeweiligen Bereich | Gemeinsame Listen/Anfrage, product-details.js, version-switch.js |
 | MAO V2 Zubehörauswahl | mao/cross-selling.js, mao/cross-selling.css | Opt-in am MAO-V2-Body; Mehrfachübernahme über v3.js |
 | November-Gestaltung, Icons, Neuheiten und Bildadapter | design-review.js, design-review.css; assets/filter-unit.svg | Zuletzt in allen drei aktuellen HTML-Dateien geladen; Archive unverändert |
+| Startseite V1 | startseite/index.html, home.js, home.css | Kategorie-Einstieg, Seriensuche, Versionsreiter |
 | Kategorie Rundtöpfe V1 | kategorie-rundtoepfe/index.html, category.css, category.js, catalog.js | Serienfolge und Filter nach XD, Quellen in SOURCE.md; VCG V12 als lokales Ziel |
 | Bereiche/Versionsauswahl | version-switch.js; index.html, bp/index.html, st/index.html | Aktuell + Archive |
 | cm/inch-Anzeige | measurements.js (VCG), rectangular-measurements.js (BP/ST), measurements.css | Aktuelle Seiten; Quelldaten/Filterwerte und Archive erhalten |

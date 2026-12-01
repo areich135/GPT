@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TEKU · Kategorie Rundtöpfe · Entwurf V1</title>
   <link rel="stylesheet" href="../version-switch.css?v=20261023">
-  <link rel="stylesheet" href="category.css?v=20261201-xd">
-  <script src="../version-switch.js?v=20261201-category"></script>
+  <link rel="stylesheet" href="category.css?v=20261201-start">
+  <script src="../version-switch.js?v=20261201-start"></script>
   <script defer src="../data.js"></script>
   <script defer src="catalog.js?v=20261201-xd"></script>
-  <script defer src="category.js?v=20261201-xd"></script>
+  <script defer src="category.js?v=20261201-start"></script>
 </head>
 <body>
   <header class="site-header">
     <button class="menu-button" type="button" aria-label="Produktkategorien" aria-controls="header-menu" aria-expanded="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h15M3 12h19M3 18h11"/></svg>
     </button>
-    <a class="brand" href="https://www.poeppelmann.com/de/teku"><img src="../assets/pp-teku-logo-r.svg" alt="Pöppelmann TEKU"></a>
+    <a class="brand" href="../startseite/?version=v1"><img src="../assets/pp-teku-logo-r.svg" alt="Pöppelmann TEKU"></a>
     <nav id="header-menu" aria-label="Produktkategorien im Menü" hidden></nav>
     <nav class="header-actions" aria-label="Service">
       <a class="round-button language" href="https://www.poeppelmann.com/en/teku/Products/round-pots-and-containers.html" hreflang="en" aria-label="Englische Rundtopfseite">DE</a>
@@ -55,7 +55,12 @@
       <img class="intro-photo" src="assets/rundtoepfe-xd.webp?v=20261201-xd" alt="" width="148" height="197">
     </section>
 
-    <p id="result-count" class="result-count" role="status" aria-atomic="true"></p>
+    <div class="result-heading">
+      <p id="result-count" class="result-count" role="status" aria-atomic="true"></p>
+      <button id="selected-series" type="button" class="selected-series" hidden>
+        <span></span><span aria-hidden="true">×</span>
+      </button>
+    </div>
     <div class="catalog-layout">
       <aside class="facet-panel" aria-label="Rundtopf-Filter">
         <div class="facet-actions">

@@ -64,6 +64,17 @@
   let color = null;
   let unit = 'cm';
   let search = '';
+  const params = new URL(location.href).searchParams;
+  const seriesButton = $('selected-series');
+  let selectedSeries = ROUND_POT_SERIES.find(series => series.code === params.get('serie'))?.code || '';
+
+  function clearSeries() {
+    selectedSeries = '';
+    if (!params.has('serie')) return;
+    const url = new URL(location.href);
+    url.searchParams.delete('serie');
+    history.replaceState(history.state, '', url);
+  }
   let showAllDiameters = false;
   let showAllAngles = false;
   let openHelp = null;
@@ -204,6 +215,7 @@
   function matchingSeries() {
     const matches = [];
     for (const series of ROUND_POT_SERIES) {
+      if (selectedSeries && series.code !== selectedSeries) continue;
       if (!selectedOrAll('process', series.process) || !selectedOrAll('angle', series.angle)) continue;
       const seriesMatchesSearch = [series.code, series.label].some(value => value.toLocaleLowerCase('de-DE').includes(search));
       const articles = [];
@@ -267,6 +279,11 @@
     }
     results.replaceChildren(...cards);
     $('result-count').textContent = matches.length + (matches.length === 1 ? ' Suchergebnis' : ' Suchergebnisse');
+    seriesButton.hidden = !selectedSeries;
+    if (selectedSeries) {
+      seriesButton.firstElementChild.textContent = 'Serie: ' + selectedSeries;
+      seriesButton.setAttribute('aria-label', 'Serienauswahl ' + selectedSeries + ' entfernen');
+    }
     $('empty-results').hidden = matches.length > 0;
     resultMore.hidden = matches.length <= resultLimit;
   }
@@ -308,6 +325,7 @@
       for (const values of Object.values(selections)) values.clear();
       for (const checkbox of facetPanel.querySelectorAll('input:checked')) checkbox.checked = false;
       color = null;
+      clearSeries();
       search = '';
       searchInput.value = '';
       showAllDiameters = false;
@@ -352,6 +370,12 @@
     if (facetPanel.contains(document.activeElement)) button.focus();
   });
 
+  seriesButton.addEventListener('click', () => {
+    clearSeries();
+    applyFilters();
+    filterReset.focus();
+  });
+
   resultMore.addEventListener('click', () => {
     const previousLimit = resultLimit;
     resultLimit += firstPageSize;
@@ -372,6 +396,7 @@
 
   searchForm.addEventListener('submit', event => {
     event.preventDefault();
+    clearSeries();
     search = searchInput.value.trim().toLocaleLowerCase('de-DE');
     applyFilters();
     setDisclosure(searchToggle, searchForm, false);
