@@ -33,6 +33,13 @@ Die aktuellen Produktdetail-Entwürfe enthalten die rechten Listen für Muster, 
 
 ## Changelog
 
+### 01.12.2026 · PDP-Fluchten, Proportionen und Downloadtitel korrigiert
+
+- Alle acht aktuellen PDPs: Marketingkarte und Galerie nutzen wieder das Raster der Filter-/SKU-Ebene. Links bündig mit dem Filter, rechts bündig mit dem SKU-Rand bei eingeklapptem Filter. Der Serienkopf bleibt beim Öffnen des Filters an seiner Position; die rechten Listen wechseln wie bisher auf die schmale Leiste.
+- Karten, Titelgröße und Abstand entsprechen wieder den Proportionen der gelieferten Vorlage. Beide weißen Karten sind gleich groß, gemessenes Seitenverhältnis 637:560 (≈ 1,1375:1) aus der zuletzt markierten Vorlage. Die türkise Miniaturauswahl ist rechteckig im ebenfalls gemessenen Verhältnis 180:110 (≈ 1,6364:1).
+- Downloadtitel wie „TEKU Onlinekatalog 2026 deutsch“ kräftiger und lesbarer: Aeonik Bold, responsiv 20–28 px. Downloads im selben Außenraster; Empfehlungen weiterhin an der SKU-Spalte ausgerichtet.
+- Prüfung in Chromium: alle acht PDPs bei elf Breiten von 320 bis 1920 px, jeweils offener/kompakter Filter; Fluchten, beide Seitenverhältnisse, Downloadtypografie und kein horizontaler Seitenüberlauf. Miniaturwechsel, aktiver Rahmen nach Tab-/Filter-/Breitenwechsel, Bilddialog und automatisches Filtereinklappen geprüft; keine JavaScript-/Assetfehler. Bei 320 px bleiben längere Marketingtexte innerhalb der festen Kartenhöhe scrollbar.
+
 ### 01.12.2026 · Serienansichten, Vorteile und Downloads
 
 - Alle acht aktuellen Produktdetailseiten richten den Marketingtext oben aus. Die erste Produktansicht ragt über die weiße Karte. Weitere Ansichten wechseln innerhalb der Karte, das große Bild öffnet die Vergrößerung.

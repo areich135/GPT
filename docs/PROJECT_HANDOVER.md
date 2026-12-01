@@ -1,7 +1,7 @@
 # TEKU Website – verbindliche Übergabe für die Clickdummys
 
-**Dokumentrevision:** 24 · **Stand:** 01.12.2026
-**Ausgangsbasis dieser Änderung:** 5c1f13f; aktuelle Änderungen siehe README-Changelog
+**Dokumentrevision:** 25 · **Stand:** 01.12.2026
+**Ausgangsbasis dieser Änderung:** af9bc05; aktuelle Änderungen siehe README-Changelog
 **Repository:** https://github.com/areich135/GPT · **Arbeitsbranch:** main
 
 Diese Übergabe soll einen neuen Chat arbeitsfähig machen, ohne den gesamten alten Verlauf zu laden. Sie beschreibt den freigegebenen Stand, die bewussten Unterschiede zwischen den Produktbereichen und die Grenzen des Dummys. Vor jeder Aufgabe den aktuellen Remote-Stand prüfen: Eine im ChatGPT-Projekt hochgeladene Kopie kann älter sein als die Datei im Repository.
@@ -97,6 +97,8 @@ Diese Unterschiede sind Bestandsbeschreibung, keine automatisch auszuführende T
 Diese Werte beschreiben den geprüften Dummy, nicht automatisch die vollständige unternehmensweite CI. Neue Farben, Fonts, Schatten oder Rundungen nicht ohne Vorlage einführen. Vorhandene originale Produktbilder und Icons wiederverwenden; für neue Funktionspfeile saubere SVGs. Keine Emojis oder schlecht darstellbaren Unicode-Ersatzzeichen.
 
 ### 4.2 Fluchten und rechte Kacheln
+
+Alle acht aktuellen PDPs nutzen für Serienkopf und Inhaltspanels wieder `--xd-left` und `--xd-main` aus dem Katalograster. Die zwischenzeitliche Zentrierung mit 78,6 % Breite ist überholt. Die linke Außenkante der Marketingkarte fluchtet mit dem Filter; die rechte Außenkante der Galerie mit dem rechten SKU-Rand bei eingeklapptem Filter. Beim Öffnen des Filters bleibt der Serienkopf unverändert. SKU-Liste und kompakte rechte Listenleiste nutzen den bisherigen breiteren Katalograhmen. Titel, Kartenabstand und Rundungen folgen wieder den Proportionen der gelieferten Filter-Screenshots vom 01.12.2026.
 
 Desktop bei eingeklapptem Filter:
 
@@ -417,7 +419,9 @@ Die neun STG-Artikel und 44 Zuordnungen bilden den Stand der deutschen Produktse
 
 ### 9.4 Serienköpfe und Marketingquellen
 
-`series-marketing.js` enthält den auf Wunsch gekürzten VCG-Text und eigene B2B-Texte für die übrigen sieben aktuellen Produktseiten. Die zwei weißen Serienkarten haben die gleiche quadratische Geometrie, auch wenn sie in schmalen Viewports untereinander stehen. Die Texte beginnen am oberen Innenrand. Nur die erste Produktansicht ragt oben über die Karte. Miniaturen wechseln die Ansicht innerhalb der Karte, das Hauptbild öffnet den Dialog. Vorteile nutzen maximal zwei zentrierte Spalten. Downloads und bestehende Empfehlungen fluchten mit dem Serienkopf. Grundlage sind die VCG- und ST-Liveseiten und die Screenshots vom 01.12.2026. VCG nutzt das Originalbild 456560, ST das Tray 572790. Die Auswahl erfolgt über `data-series-marketing`. `product-details.js` hält die Startbilder und den Zustand des Serienkarussells unabhängig vom SKU-Zustand. Der technische Bilddialog verwendet weiterhin das Bild und die verfügbaren Details des angeklickten Artikels. BP und ST zeigen die vorhandene Bodenansicht als Kreis und öffnen die Produktansicht beim Klick auf das Hauptbild. ST-Bodendetails bleiben als Serienillustration gekennzeichnet.
+`series-marketing.js` enthält den auf Wunsch gekürzten VCG-Text und eigene B2B-Texte für die übrigen sieben aktuellen Produktseiten. Die zwei weißen Serienkarten haben nach der Korrekturvorlage vom 01.12.2026 dieselbe Geometrie im gemessenen Seitenverhältnis **637:560** (Breite:Höhe, ≈ 1,1375:1). Die zuletzt markierte Vorlage `image(20261201-154701).png` misst links 637 × 560 px, rechts durch Rasterung 636 × 560 px. Dieses Verhältnis bleibt auch bei schmalen Viewports erhalten; unter 851 px stehen die Karten untereinander. Die frühere quadratische Vorgabe und die Näherung 1,17:1 sind ersetzt. Der türkise Miniaturrahmen misst in der Vorlage **180 × 110 px**, hat daher ausdrücklich `aspect-ratio: 180 / 110`, 2 px Rahmen in #68c5bf und 10 px Radius. Seine Höhe hängt nicht mehr von der verfügbaren Zeilenhöhe ab. Alle Ansichten und alle acht aktuellen PDPs verwenden dieselbe rechteckige Geometrie.
+
+Die Texte beginnen am oberen Innenrand. Nur die erste Produktansicht ragt oben über die Karte. Miniaturen wechseln die Ansicht innerhalb der Karte, das Hauptbild öffnet den Dialog. Vorteile nutzen maximal zwei zentrierte Spalten. Downloads fluchten mit dem Serienkopf und damit mit dem gemeinsamen Filter-/SKU-Rahmen. Downloadtitel sind Aeonik Bold (700), responsiv 20–28 px; die kleineren Aktionsbeschriftungen bleiben Regular (400). Der bestehende Empfehlungsblock fluchtet mit der SKU-Spalte gemäß Abschnitt 4.2. Grundlage sind die VCG- und ST-Liveseiten und die Screenshots vom 01.12.2026. VCG nutzt das Originalbild 456560, ST das Tray 572790. Die Auswahl erfolgt über `data-series-marketing`. `product-details.js` hält die Startbilder und den Zustand des Serienkarussells unabhängig vom SKU-Zustand. Bei 320 px bleiben längere Marketingtexte im vorhandenen inneren Scrollbereich vollständig erreichbar; die gemessene Kartenproportion hat Vorrang vor einer automatischen Höhenvergrößerung. Der technische Bilddialog verwendet weiterhin das Bild und die verfügbaren Details des angeklickten Artikels. BP und ST zeigen die vorhandene Bodenansicht als Kreis und öffnen die Produktansicht beim Klick auf das Hauptbild. ST-Bodendetails bleiben als Serienillustration gekennzeichnet.
 
 | Serie | Quellen der Marketingaussagen |
 |---|---|
