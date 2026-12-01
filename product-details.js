@@ -65,10 +65,23 @@
     const product=productById(state.current);
     const heroName=series==='MHB'?'TEKU Hänger':series;
     heroItems=rounds
-      ? [{src:'assets/vcg-circular-ton-grau-pr.png',label:'Produktansicht',note:'Circular ton/grau'},...roundDetails]
+      ? [{src:'assets/vcg-serienansicht.webp',label:'Produktansicht',note:'Circular ton/grau'},...roundDetails]
       : media(product);
+    if(st)heroItems=[{src:'assets/572790-st-3156-24-9-circular-grau-pr.webp',label:'Produktansicht'}];
     info.classList.add('series-marketing');
     info.innerHTML=`<h2>${escapeHTML(marketing.title)}</h2><p>${escapeHTML(marketing.text)}</p><ul>${marketing.benefits.map(benefit=>`<li>${escapeHTML(benefit)}</li>`).join('')}</ul>`;
+    if(document.querySelector('.benefit-card')){
+      const benefitsLink=document.createElement('button');
+      benefitsLink.type='button';
+      benefitsLink.className='discover-benefits';
+      benefitsLink.textContent='Alle Vorteile entdecken';
+      benefitsLink.addEventListener('click',()=>{
+        document.querySelector('#tab-benefits').click();
+        document.querySelector('#tab-benefits').focus();
+        document.querySelector('#tab-benefits').scrollIntoView({block:'start'});
+      });
+      info.append(benefitsLink);
+    }
     if(typeof showHeroInfo==='function')showHeroInfo=()=>{};
 
     const mainImage=hero.querySelector('#main-image');
@@ -76,7 +89,8 @@
     const progress=hero.querySelector('#gallery-progress-bar');
     const rail=hero.querySelector('.thumbnails');
     rail.innerHTML=heroItems.map((item,index)=>`<button type="button" class="thumbnail" data-fixed-view="${index}" aria-label="${escapeHTML(item.label)}" aria-pressed="false"><img ${index===0?'id="front-thumbnail"':''} src="${escapeHTML(item.src)}" alt=""></button>`).join('');
-    rail.hidden=heroItems.length<2;
+    rail.hidden=false;
+    progress.parentElement.hidden=heroItems.length<2;
     hero.querySelectorAll('.gallery-arrow').forEach(button=>button.hidden=heroItems.length<2);
     progress.style.width=`${100/heroItems.length}%`;
 
@@ -85,12 +99,13 @@
       if(renderedView===heroView)return;
       renderedView=heroView;
       const item=heroItems[heroView];
+      hero.dataset.view=heroView===0?'product':'detail';
       mainImage.src=item.src;
       mainImage.alt=heroName+' · '+item.label;
       mainImage.hidden=false;
       const unavailable=hero.querySelector('#image-unavailable');
       if(unavailable)unavailable.hidden=true;
-      progress.style.transform=`translateX(${heroView*100}%)`;
+      progress.style.width=`${100*(heroView+1)/heroItems.length}%`;
       rail.querySelectorAll('button').forEach((button,index)=>{
         button.classList.toggle('active',index===heroView);
         button.setAttribute('aria-pressed',String(index===heroView));
@@ -109,7 +124,6 @@
       event.stopImmediatePropagation();
       if(button.hasAttribute('data-fixed-view')){
         moveHero(0,Number(button.dataset.fixedView));
-        if(rounds&&heroView>0)openImageGallery(heroName,heroItems,heroView);
       }else if(button.hasAttribute('data-gallery-step')||button.hasAttribute('data-review-gallery')){
         moveHero(Number(button.dataset.galleryStep??button.dataset.reviewGallery));
       }else openImageGallery(heroName,heroItems,heroView);

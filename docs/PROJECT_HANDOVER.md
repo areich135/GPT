@@ -1,7 +1,7 @@
 # TEKU Website – verbindliche Übergabe für die Clickdummys
 
-**Dokumentrevision:** 23 · **Stand:** 01.12.2026
-**Ausgangsbasis dieser Änderung:** 9324002; aktuelle Änderungen siehe README-Changelog
+**Dokumentrevision:** 24 · **Stand:** 01.12.2026
+**Ausgangsbasis dieser Änderung:** 5c1f13f; aktuelle Änderungen siehe README-Changelog
 **Repository:** https://github.com/areich135/GPT · **Arbeitsbranch:** main
 
 Diese Übergabe soll einen neuen Chat arbeitsfähig machen, ohne den gesamten alten Verlauf zu laden. Sie beschreibt den freigegebenen Stand, die bewussten Unterschiede zwischen den Produktbereichen und die Grenzen des Dummys. Vor jeder Aufgabe den aktuellen Remote-Stand prüfen: Eine im ChatGPT-Projekt hochgeladene Kopie kann älter sein als die Datei im Repository.
@@ -417,7 +417,7 @@ Die neun STG-Artikel und 44 Zuordnungen bilden den Stand der deutschen Produktse
 
 ### 9.4 Serienköpfe und Marketingquellen
 
-`series-marketing.js` enthält den auf Wunsch gekürzten VCG-Text und eigene B2B-Texte für die übrigen sieben aktuellen Produktseiten. Die zwei weißen Serienkarten haben die gleiche quadratische Geometrie, auch wenn sie in schmalen Viewports untereinander stehen. Die Auswahl erfolgt über `data-series-marketing`. `product-details.js` hält die Startbilder und den Zustand des Serienkarussells unabhängig vom SKU-Zustand. Der technische Bilddialog verwendet weiterhin das Bild und die verfügbaren Details des angeklickten Artikels. BP und ST zeigen die vorhandene Bodenansicht als Kreis und öffnen die Produktansicht beim Klick auf das Hauptbild. ST-Bodendetails bleiben als Serienillustration gekennzeichnet.
+`series-marketing.js` enthält den auf Wunsch gekürzten VCG-Text und eigene B2B-Texte für die übrigen sieben aktuellen Produktseiten. Die zwei weißen Serienkarten haben die gleiche quadratische Geometrie, auch wenn sie in schmalen Viewports untereinander stehen. Die Texte beginnen am oberen Innenrand. Nur die erste Produktansicht ragt oben über die Karte. Miniaturen wechseln die Ansicht innerhalb der Karte, das Hauptbild öffnet den Dialog. Vorteile nutzen maximal zwei zentrierte Spalten. Downloads und bestehende Empfehlungen fluchten mit dem Serienkopf. Grundlage sind die VCG- und ST-Liveseiten und die Screenshots vom 01.12.2026. VCG nutzt das Originalbild 456560, ST das Tray 572790. Die Auswahl erfolgt über `data-series-marketing`. `product-details.js` hält die Startbilder und den Zustand des Serienkarussells unabhängig vom SKU-Zustand. Der technische Bilddialog verwendet weiterhin das Bild und die verfügbaren Details des angeklickten Artikels. BP und ST zeigen die vorhandene Bodenansicht als Kreis und öffnen die Produktansicht beim Klick auf das Hauptbild. ST-Bodendetails bleiben als Serienillustration gekennzeichnet.
 
 | Serie | Quellen der Marketingaussagen |
 |---|---|

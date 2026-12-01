@@ -33,6 +33,12 @@ Die aktuellen Produktdetail-Entwürfe enthalten die rechten Listen für Muster, 
 
 ## Changelog
 
+### 01.12.2026 · Serienansichten, Vorteile und Downloads
+
+- Alle acht aktuellen Produktdetailseiten richten den Marketingtext oben aus. Die erste Produktansicht ragt über die weiße Karte. Weitere Ansichten wechseln innerhalb der Karte, das große Bild öffnet die Vergrößerung.
+- VCG und ST verwenden die Serienbilder der Live-Seiten. VCG zeigt die Originalillustrationen zu den Vorteilen. Die Vorteilskacheln stehen zentriert mit höchstens zwei Kacheln je Reihe.
+- Downloads und der vorhandene Empfehlungsbereich nutzen dieselben Außenkanten wie die beiden Serienkarten.
+
 ### 01.12.2026 · Startseite V1 und quadratische Serienköpfe
 
 - [Startseite V1](https://areich135.github.io/GPT/startseite/?version=v1) ergänzt die Journey mit Gretas Hero, sechs Kategorieeinstiegen und gruppierter Seriensuche. „Rundtöpfe“ zeigt die gesamte Kategorie. „VCG“ plus „Suchen“ öffnet dieselbe Kategorie mit der abwählbaren Serienauswahl.

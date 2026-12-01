@@ -248,17 +248,17 @@ function showMenu(){openModal('TEKU',`<nav class="modal-links" aria-label="TEKU 
 function showSearch(){openModal('VCG-Artikelsuche','<label class="form-field">Artikel, Durchmesser oder Volumen<input id="article-search" type="search" placeholder="z. B. VCG 13" autocomplete="off"></label><div id="search-results"></div>');renderSearch('');$('#article-search').focus()}
 function renderSearch(q){q=q.toLowerCase().trim();$('#search-results').innerHTML=products.filter(p=>`${p.name} ${format(p.diameter)} ${format(p.volume)}`.toLowerCase().includes(q)).map(p=>`<button class="search-result" data-search-result="${p.index}">${p.name} · ${format(p.diameter)} cm · ${format(p.volume)} l</button>`).join('')||'<p>Keine passenden Artikel gefunden.</p>'}
 const benefits=[
-  ['Kulturzeitverkürzung','Schnelles Wachstum und gesunde Pflanzen durch ideale Be- und Entwässerung.'],
-  ['Sehr geringe Ausfallquoten','Keine Beeinträchtigung und Schädigung der Wurzeln durch Lichteinwirkung. In der Fertigung werden hochdeckende Farben verwendet.'],
-  ['Störungsfreie Entstapelung','Der Facettenrand und die hohe Seitenstabilität sorgen für eine störungsfreie Entstapelung im Topfmagazin.'],
-  ['Beste Stapeleigenschaften','Die Stapelung erfolgt über den patentierten Facettenrand – für ein einwandfreies Stapeln.'],
-  ['Besseres Handling','Ausgeprägter und stabiler U-Rand für moderne Absetz- und Rückautomaten. Entschärfte Schnittkanten sind besonders anwenderfreundlich und verringern das Verletzungsrisiko.'],
-  ['Beste Standfestigkeit','Der Verzicht auf Aufstellfüße verbessert die Standfestigkeit auf Transportbändern.'],
-  ['Reduzierung von Transportkosten','Die optimierten Durchmesser sorgen für einen höheren Beladungsgrad sowohl innerbetrieblich als auch im Versand.'],
-  ['Einsatz von Recyclingmaterial','Sorgfältige Aufbereitung und intensiver Einsatz von Recycling-Kunststoffen.'],
-  ['Gewichtsreduzierung','Unübertroffen geringer Materialeinsatz durch fortlaufende konstruktive Optimierung.']
+  ['Kulturzeitverkürzung','Schnelles Wachstum und gesunde Pflanzen durch ideale Be- und Entwässerung.','assets/teku-mehrwert-kulturzeitverkuerzung.webp'],
+  ['Sehr geringe Ausfallquoten','Keine Beeinträchtigung und Schädigung der Wurzeln durch Lichteinwirkung. In der Fertigung werden hochdeckende Farben verwendet.','assets/teku-mehrwert-sehr-geringe-ausfallquoten-sonne.webp'],
+  ['Störungsfreie Entstapelung','Der Facettenrand und die hohe Seitenstabilität sorgen für eine störungsfreie Entstapelung im Topfmagazin.','assets/teku-mehrwert-stoerungsfreie-entstapelung-topf.webp'],
+  ['Beste Stapeleigenschaften','Die Stapelung erfolgt über den patentierten Facettenrand – für ein einwandfreies Stapeln.','assets/teku-mehrwert-beste-stapeleigenschaften-topf.webp'],
+  ['Besseres Handling','Ausgeprägter und stabiler U-Rand für moderne Absetz- und Rückautomaten. Entschärfte Schnittkanten sind besonders anwenderfreundlich und verringern das Verletzungsrisiko.','assets/teku-mehrwert-besseres-handling-ampel.webp'],
+  ['Beste Standfestigkeit','Der Verzicht auf Aufstellfüße verbessert die Standfestigkeit auf Transportbändern.','assets/teku-mehrwert-beste-standfestigkeit-print.webp'],
+  ['Reduzierung von Transportkosten','Die optimierten Durchmesser sorgen für einen höheren Beladungsgrad sowohl innerbetrieblich als auch im Versand.','assets/teku-mehrwert-reduzierung-von-transportkosten-print.webp'],
+  ['Einsatz von Recyclingmaterial','Sorgfältige Aufbereitung und intensiver Einsatz von Recycling-Kunststoffen.','assets/teku-mehrwert-einsatz-von-recyclingmaterial.webp'],
+  ['Gewichtsreduzierung','Unübertroffen geringer Materialeinsatz durch fortlaufende konstruktive Optimierung.','assets/teku-mehrwert-gewichtsreduzierung.webp']
 ];
-$('#benefits').innerHTML=benefits.map(([title,text])=>`<article class="benefit-card"><h2>${title}</h2><p>${text}</p></article>`).join('');
+$('#benefits').innerHTML=benefits.map(([title,text,image])=>`<article class="benefit-card"><img src="${image}" alt="" loading="lazy"><h2>${title}</h2><p>${text}</p></article>`).join('');
 $('#download-list').innerHTML=[['TEKU Onlinekatalog 2026 deutsch','https://static.teku.com/assets/712404/teku-de.pdf'],['TEKU® Produktfolder','https://static.teku.com/assets/572817/teku-de-produktfolder.pdf']].map(([name,url])=>`<a class="download-link" href="${url}" target="_blank" rel="noopener"><span>${name}</span><span>PDF öffnen</span></a>`).join('');
 const recommendations=[
   {name:'PT',articles:21,category:'Marketing Trays',image:'assets/pt-2556-10-5-10-naturgrau-pr_baseline-grau.png',url:'https://www.poeppelmann.com/de/teku/produkte/pt-marketing-trays'},
