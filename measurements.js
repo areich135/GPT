@@ -1,7 +1,7 @@
 'use strict';
 // V11 display units only. Product data and filter keys stay in cm / litres.
 (() => {
-  let unit = 'cm';
+  let unit = fromRoundPotCategory && routeFilters.get('unit') === 'inch' ? 'inch' : 'cm';
   const formatters = new Map();
   function number(value) {
     const locale = document.documentElement.lang || 'de';
@@ -51,7 +51,10 @@
         bind(value, ...values[index]);
       });
       if (row.querySelector('[data-tech-tab="measures"][aria-selected="true"]')) {
-        row.querySelectorAll('.spec-table dd').forEach((node, index) => bind(node, ...values[index]));
+        row.querySelectorAll('.spec-table dd').forEach((node, index) => {
+          node.dataset.measurementOmitUnit = '';
+          bind(node, ...values[index]);
+        });
       }
     });
   }
@@ -77,7 +80,10 @@
         unitLabel.textContent = suffix;
         node.replaceChildren(document.createTextNode(display), unitLabel);
         node.parentElement.setAttribute('aria-label', `${node.dataset.measurementLabel}: ${display} ${suffix}`);
-      } else node.textContent = `${display} ${suffix}`;
+      } else node.textContent = node.hasAttribute('data-measurement-omit-unit') ? display : `${display} ${suffix}`;
+    });
+    document.querySelectorAll('[data-technical-unit]').forEach(node => {
+      node.textContent = measure(1, node.dataset.technicalUnit)[1];
     });
     refreshFilters();
     section.querySelectorAll('[data-measurement-unit]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.measurementUnit === unit)));
@@ -107,5 +113,6 @@
   // follows the document language. This dummy itself currently contains German.
   new MutationObserver(refresh).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
   bindRows();
-  refresh();
+  if (firstJourneyProduct) showHeroInfo(firstJourneyProduct);
+  else refresh();
 })();

@@ -39,17 +39,25 @@ function renderFilters(){
 function filteredProducts(){return products.filter(p=>Object.entries(state.filters).every(([key,v])=>['category','color'].includes(key)?p.variants.some(x=>x[key]===v):String(p[key])===String(v)))}
 function setCollapsed(collapsed){state.filterCollapsed=collapsed;$('.catalog').classList.toggle('filters-collapsed',collapsed);$('.filters').classList.toggle('collapsed',collapsed);$('#filter-body').hidden=collapsed;$('#compact-filters').hidden=!collapsed;const b=$('#collapse-filter');b.classList.toggle('is-collapsed',collapsed);b.setAttribute('aria-expanded',!collapsed);b.setAttribute('aria-label',collapsed?'Filter aufklappen':'Filter einklappen');b.querySelector('span').textContent=collapsed?'aufklappen':'einklappen'}
 function measureTable(p){
+ const dimension=new Intl.NumberFormat('de-DE',{minimumFractionDigits:1,maximumFractionDigits:2});
+ const info='<button class="cc-info" type="button" data-st-cc-info aria-label="CC-Lage erklären">i</button>';
  return TEKUTechnical.table([
-  ['A · Länge Tray',value(p.length,'cm'),'length'],
-  ['B · Breite Tray',value(p.width,'cm'),'width'],
-  ['C · Höhe Tray',value(p.height,'cm'),'height'],
-  ['Töpfe pro Tray',value(p.pots)],
-  ['Trays pro CC-Lage',value(p.ccTrays)],
-  ['Töpfe pro CC-Lage',value(p.ccPots)]
+  ['Länge Tray A in cm',p.length==null?null:dimension.format(p.length),'length'],
+  ['Breite Tray B in cm',p.width==null?null:dimension.format(p.width),'width'],
+  ['Höhe Tray C in cm',p.height==null?null:dimension.format(p.height),'height'],
+  ['Pflanztöpfe pro Tray',value(p.pots)],
+  ['Trays pro CC-Lage '+info,value(p.ccTrays)],
+  ['Pflanztöpfe pro CC-Lage '+info,value(p.ccPots)]
  ]);
 }
 function calculatorLauncher(p){return `<section class="space-launcher"><h3>Wie viele Trays passen auf Ihre Fläche?</h3><p>Vergleichen Sie für ${escapeHTML(p.name)} beide Ausrichtungen. Im Rechner können Sie weitere Trays auswählen.</p><button type="button" class="pink-button" data-st-calculator="${p.index}">Stellflächenrechner öffnen</button><p class="small-note">Vorbelegt: ${value(p.length)} × ${value(p.width)} cm · ${value(p.pots)} Töpfe je Tray</p></section>`}
-function technical(p){const tab=state.tech[p.index]||'measures';const body=tab==='packaging'?`<div class="st-packaging"><img src="${sourceIcons.pallet}" alt="Euro-Palette">${TEKUTechnical.table(Object.entries(p.packaging).map(([label,n])=>[label,value(n)]))}</div>`:tab==='calculator'?calculatorLauncher(p):`<div class="bp-measure-groups"><div class="measure-diagrams"><figure><img src="${sourceIcons['tray-dim']}" alt="Tray-Außenmaße A, B und C"><figcaption>Außenmaße · cm</figcaption></figure><figure><img src="${sourceIcons.cc}" alt="CC-Container"><figcaption>Referenz: CC-Container</figcaption></figure></div>${measureTable(p)}</div>`;return `<div class="technical-panel"><figure class="technical-figure"><button data-zoom="${p.index}" aria-label="${escapeHTML(p.name)} vergrößern"><img src="${productImage(p)}" alt="${escapeHTML(p.name)} · ${escapeHTML(selectedVariant(p).color)}" loading="lazy"></button><figcaption>Produktansicht · ${escapeHTML(selectedVariant(p).color)}</figcaption></figure><div class="technical-content">${TEKUTechnical.tabs(p.index,tab)}<div role="tabpanel" id="tech-panel-${p.index}" aria-labelledby="tech-${p.index}-${tab}">${body}</div></div></div>`}
+function technical(p){
+ const tab=state.tech[p.index]||'measures';
+ const body=tab==='packaging'
+   ? TEKUTechnical.table(Object.entries(p.packaging).map(([label,n])=>[label,value(n)]))
+   : tab==='calculator'?calculatorLauncher(p):`<div class="st-reference-measures">${measureTable(p)}</div>`;
+ return `<div class="technical-panel"><figure class="technical-figure"><button data-zoom="${p.index}" aria-label="${escapeHTML(p.name)} vergrößern"><img src="${productImage(p)}" alt="${escapeHTML(p.name)} · ${escapeHTML(selectedVariant(p).color)}" loading="lazy"></button><figcaption>Produktansicht · ${escapeHTML(selectedVariant(p).color)}</figcaption></figure><div class="technical-content">${TEKUTechnical.tabs(p.index,tab)}<div role="tabpanel" id="tech-panel-${p.index}" aria-labelledby="tech-${p.index}-${tab}">${body}</div></div></div>`;
+}
 function renderDetail(p,type){
  if(type==='technical')return technical(p);
  if(type==='variants')return `<h3>Varianten · ${escapeHTML(p.name)}</h3><div class="variant-grid">${p.variants.map((v,i)=>`<article class="st-variant"><button class="variant-tile ${selectedVariant(p)===v?'active':''}" data-variant="${i}" data-id="${p.index}" aria-pressed="${selectedVariant(p)===v}"><img src="${v.image}" alt="${escapeHTML(v.color)}" loading="lazy"><strong>${escapeHTML(v.category)}</strong><small>${escapeHTML(v.color)}</small><small>Bestell-Nr. ${escapeHTML(v.orderNo)}</small></button><div class="st-certificates">${v.certificates.map(c=>`<img src="${c.image}" alt="${escapeHTML(c.label)}" loading="lazy">`).join('')}</div></article>`).join('')}</div>`;
@@ -63,6 +71,7 @@ function showGalleryModal(){const p=productById(state.current);openModal(p.name,
 function showRequest(){toast('Bitte wählen Sie Artikel über Ihre Listen aus.')}
 function activateTab(tab){state.tab=tab;['variants','benefits','downloads'].forEach(key=>$(`#${key}-panel`).hidden=key!==tab);$$('[data-tab]').forEach(b=>{b.setAttribute('aria-selected',b.dataset.tab===tab);b.tabIndex=b.dataset.tab===tab?0:-1})}
 document.addEventListener('click',event=>{const b=event.target.closest('button,a');if(!b)return;
+ if(b.hasAttribute('data-st-cc-info')){openModal('CC-Lage','<p>Eine CC-Lage ist eine einzelne Ablageebene eines CC-Containers. Die Tabelle gibt an, wie viele Trays beziehungsweise Pflanztöpfe auf einer Ebene Platz finden, soweit der Wert für den Artikel vorliegt.</p>');return;}
  if(b.hasAttribute('data-bp-value')){const key=b.dataset.bpFilter,v=fieldValues(key).find(v=>String(v)===b.dataset.bpValue);if(String(state.filters[key])===String(v))delete state.filters[key];else state.filters[key]=v;renderProducts();$(`[data-bp-filter="${key}"][data-bp-value="${CSS.escape(String(v))}"]`)?.focus({preventScroll:true});return}
  if(b.dataset.moreFilter){const key=b.dataset.moreFilter;state.moreFilters[key]=!state.moreFilters[key];renderFilters();$(`[data-more-filter="${key}"]`).focus({preventScroll:true});return}
  if(b.dataset.techTab){state.tech[b.dataset.id]=b.dataset.techTab;renderProducts();return}

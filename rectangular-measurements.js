@@ -58,8 +58,8 @@
       if(row.querySelector('[data-tech-tab="measures"][aria-selected="true"]')){
         row.querySelectorAll('.spec-table > [data-measure-field]').forEach(cell=>{
           const field=cell.dataset.measureField;
-          const suffix=st||!['length','width','height'].includes(field);
-          bind(cell.querySelector('dd'),p[field],field==='volume'?'volume':'length',suffix);
+          const isOuter=['length','width','height'].includes(field);
+          bind(cell.querySelector('dd'),p[field],field==='volume'?'volume':'length',!isOuter,st&&isOuter?1:0);
           changingLabel(cell.querySelector('dt'));
         });
         row.querySelectorAll('.measure-diagrams figcaption').forEach(node=>{if(/\bcm\b/.test(node.textContent))changingLabel(node);});
@@ -67,7 +67,7 @@
     });
   }
   function bindHero(){
-    const p=productById(state.current),info=document.querySelector('#hero-info');if(!p||!info)return;
+    const p=productById(state.current),info=document.querySelector('#hero-info');if(!p||!info||info.classList.contains('series-marketing'))return;
     const paragraphs=info.querySelectorAll('p'),first=paragraphs[0];if(!first)return;
     if(st){
       const suffix=document.createElement('span');suffix.dataset.rectLabel='cm';

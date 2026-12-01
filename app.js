@@ -22,7 +22,23 @@ const colors = [
   {id:'transparent',name:'Recyclable transparent',hex:'#ececec',file:null}
 ];
 const volumes = [{id:'small',label:'0 l – 0,49 l',min:0,max:.49},{id:'medium',label:'0,5 l – 0,99 l',min:.5,max:.99},{id:'one',label:'1 l – 1,99 l',min:1,max:1.99},{id:'large',label:'2 l – 5 l',min:2,max:5},{id:'extra',label:'> 5 l',min:5.01,max:Infinity}];
-const state = {color:null,previewColor:'ton',volume:'medium',diameter:null,angle:null,categories:new Set(),process:new Set(['Tiefgezogen']),expanded:{},favorites:new Set(),current:3,view:0,tab:'variants',moreSizes:false,filterCollapsed:false};
+const routeFilters = new URLSearchParams(location.search);
+const fromRoundPotCategory = routeFilters.get('from') === 'round-pot-category';
+const allAngles = [4, 4.5, 4.75, 5, 6, 7, 8];
+const allDiameters = [5, 5.5, 6, 7, 8, 8.5, 9, 9.5, 10, 10.5, 11, 12, 13, 14, 15, 17, 19];
+const incomingValues = (key, convert, valid) => new Set(fromRoundPotCategory ? routeFilters.getAll(key).map(convert).filter(valid) : []);
+const incomingText = (key, options) => incomingValues(key, value => value, value => options.includes(value));
+let journeySearch = fromRoundPotCategory ? (routeFilters.get('q') || '').trim().toLocaleLowerCase('de-DE') : '';
+const state = {
+  color: fromRoundPotCategory ? colors.find(color => color.name === routeFilters.get('color'))?.id ?? null : null,
+  previewColor: 'ton',
+  volumes: fromRoundPotCategory ? incomingText('volume', volumes.map(range => range.id)) : new Set(['medium']),
+  diameters: incomingValues('diameter', Number, value => Number.isFinite(value) && value > 0),
+  angles: incomingValues('angle', Number, value => allAngles.includes(value)),
+  categories: incomingText('category', ['Circular360', 'Baseline', 'Recyclable']),
+  process: fromRoundPotCategory ? incomingText('process', ['Spritzguss', 'Tiefgezogen']) : new Set(['Tiefgezogen']),
+  expanded: {}, favorites: new Set(), current: 3, view: 0, tab: 'variants', moreSizes: false, filterCollapsed: false
+};
 const order = [3,4,5,6,13,0,1,2,12,7,8,9,10,11];
 const products = order.map(i => PRODUCT_DATA[i]);
 const productById = i => PRODUCT_DATA.find(p => p.index === Number(i));
@@ -38,7 +54,14 @@ const svg = name => {
   };
   return `<svg viewBox="0 0 24 24" aria-hidden="true">${paths[name]||''}</svg>`;
 };
-const selectedVariant = p => p.variants.find(v => v.color === colorById(state.color || state.previewColor)?.name) || p.variants.find(v=>v.color==='Circular ton/grau') || p.variants[0];
+const selectedVariant = p => {
+  const preferred = fromRoundPotCategory && state.categories.size
+    ? p.variants.filter(variant => state.categories.has(variant.category))
+    : p.variants;
+  const variants = preferred.length ? preferred : p.variants;
+  return variants.find(variant => variant.color === colorById(state.color || state.previewColor)?.name)
+    || variants.find(variant => variant.color === 'Circular ton/grau') || variants[0];
+};
 const productImage = p => selectedVariant(p)?.image || imagePath('vcg-circular-ton-grau-pr.png');
 function toast(message){$('#toast').textContent=message;$('#toast').hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').hidden=true,3500)}
 function openModal(title, body){$('#modal').classList.remove('gallery-modal');$('#modal-content').innerHTML=`<h2 id="modal-title">${escapeHTML(title)}</h2>${body}`;const modal=$('#modal');if(!modal.open)modal.showModal()}
@@ -81,23 +104,34 @@ function stepGallery(step){
 }
 function renderFilters(){
   $('#colors').innerHTML=colors.map(c=>`<button class="swatch-button ${state.color===c.id?'active':''}" data-color="${c.id}" data-unavailable="${!c.file}" aria-label="${escapeHTML(c.name)}${!c.file?' – keine VCG-Variante auf der aktuellen Produktseite':''}" aria-pressed="${state.color===c.id}" title="${escapeHTML(c.name)}"><span class="swatch" style="--swatch:${c.hex}"></span><span class="swatch-label">${escapeHTML(c.name).replace(' ','<br>')}</span></button>`).join('');
-  const allDiameters=[5,5.5,6,7,8,8.5,9,9.5,10,10.5,11,12,13,14,15,17,19];
-  $('#diameters').innerHTML=allDiameters.slice(0,state.moreSizes?undefined:12).map(d=>`<button class="${state.diameter===d?'active':''}" aria-pressed="${state.diameter===d}" data-diameter="${d}">${format(d)} cm</button>`).join('')+`<button class="more-sizes" style="grid-column:1/-1;border:0" data-action="more-sizes" aria-expanded="${state.moreSizes}">${state.moreSizes?'weniger Größen anzeigen':'weitere Größen laden'} ${svg('arrow')}</button>`;
-  $('#volumes').innerHTML=volumes.map(v=>`<button class="${state.volume===v.id?'active':''}" aria-pressed="${state.volume===v.id}" data-volume="${v.id}">${v.label}</button>`).join('');
-  $('#angles').innerHTML=[4,4.5,4.75,5,6,8].map(d=>`<button class="${state.angle===d?'active':''}" aria-pressed="${state.angle===d}" data-angle="${d}">${format(d)}°</button>`).join('');
+  const displayedDiameters = [...new Set([...allDiameters.slice(0, state.moreSizes ? undefined : 12), ...state.diameters])].sort((a, b) => a - b);
+  $('#diameters').innerHTML=displayedDiameters.map(d=>`<button class="${state.diameters.has(d)?'active':''}" aria-pressed="${state.diameters.has(d)}" data-diameter="${d}">${format(d)} cm</button>`).join('')+`<button class="more-sizes" style="grid-column:1/-1;border:0" data-action="more-sizes" aria-expanded="${state.moreSizes}">${state.moreSizes?'weniger Größen anzeigen':'weitere Größen laden'} ${svg('arrow')}</button>`;
+  $('#volumes').innerHTML=volumes.map(v=>`<button class="${state.volumes.has(v.id)?'active':''}" aria-pressed="${state.volumes.has(v.id)}" data-volume="${v.id}">${v.label}</button>`).join('');
+  $('#angles').innerHTML=allAngles.filter(d => d !== 7 || state.angles.has(d)).map(d=>`<button class="${state.angles.has(d)?'active':''}" aria-pressed="${state.angles.has(d)}" data-angle="${d}">${format(d)}°</button>`).join('');
   $$('input[name="category"]').forEach(i=>i.checked=state.categories.has(i.value));
   $$('input[name="process"]').forEach(i=>i.checked=state.process.has(i.value));
 }
 function compatible(p){
   if(state.process.size && !state.process.has('Tiefgezogen'))return false;
-  if(state.angle!==null && state.angle!==5)return false;
+  if(state.angles.size && !state.angles.has(5))return false;
+  if(journeySearch && !['vcg', 'rundtöpfe 5°', p.name.toLocaleLowerCase('de-DE')].some(value => value.includes(journeySearch)))return false;
   if(state.color && !p.variants.some(v=>v.color===colorById(state.color).name))return false;
   if(state.categories.size && !p.variants.some(v=>state.categories.has(v.category)&&(!state.color||v.color===colorById(state.color).name)))return false;
   return true;
 }
 function fitsSize(p){
-  const range=volumes.find(v=>v.id===state.volume);
-  return (state.diameter===null||p.diameter===state.diameter)&&(!range||(p.volume>=range.min&&p.volume<=range.max));
+  if (state.diameters.size && !state.diameters.has(p.diameter)) return false;
+  return !state.volumes.size || volumes.some(range => state.volumes.has(range.id)
+    && (range.id === 'extra' && fromRoundPotCategory ? p.volume > 5 : p.volume >= range.min && p.volume <= range.max));
+}
+function toggleMetric(group, value) {
+  if (group.has(value)) group.delete(value);
+  else {
+    if (!fromRoundPotCategory) group.clear();
+    group.add(value);
+  }
+  renderFilters();
+  renderProducts();
 }
 function filteredProducts(){return products.filter(p=>compatible(p)&&fitsSize(p))}
 function renderRow(p){
@@ -130,7 +164,7 @@ function renderDetail(p,type){
 function batchButtons(){return '<div class="batch-actions"><button class="pink-button" data-batch="offer">UNVERBINDLICHES ANGEBOT</button><button class="pink-button" data-batch="sample">KOSTENLOSES MUSTER</button><button class="pink-button" data-batch="share">EMPFEHLEN</button></div>'}
 function renderProducts(){
   const matching=filteredProducts();
-  const other=products.filter(p=>compatible(p)&&!fitsSize(p));
+  const other=fromRoundPotCategory ? [] : products.filter(p=>compatible(p)&&!fitsSize(p));
   $('#result-status').textContent=`${matching.length} passende Artikel, ${other.length} weitere Artikel.`;
   $('#results').innerHTML=matching.length?matching.map(renderRow).join('')+batchButtons():`<div class="empty-state"><h2>Keine passenden Artikel</h2><p>${state.color&&!colorById(state.color).file?'Diese Farbe ist im XD-Entwurf enthalten, auf der aktuellen VCG-Produktseite aber nicht verfügbar.':'Für diese Filterkombination ist auf der aktuellen Produktseite kein VCG-Artikel verfügbar.'}</p><button class="pink-button" data-action="reset">Filter zurücksetzen</button></div>`;
   $('#additional-results').innerHTML=other.length?`<section aria-label="Weitere Artikel der Serie mit anderen Abmessungen" class="secondary-products"><span class="secondary-label">Weitere Artikel der Serie</span>${other.map(renderRow).join('')}</section>`:'';
@@ -166,13 +200,13 @@ function chooseColor(id){
   const match=filteredProducts()[0]||products.find(p=>compatible(p));
   if(match)state.current=match.index;
   renderFilters();renderProducts();updateGallery();
-  if($('#hero-info').innerHTML){
+  if($('#hero-info').innerHTML&&!$('#hero-info').classList.contains('series-marketing')){
     if(match)showHeroInfo(match);
     else $('#hero-info').innerHTML='<h2>Keine VCG-Variante verfügbar</h2><p>Bitte wählen Sie eine andere Farbe oder setzen Sie die Filter zurück.</p>';
   }
   if(!colorById(id).file&&state.color)toast('Für diese Farbe ist aktuell keine VCG-Variante hinterlegt.');
 }
-function resetFilters(){state.color=null;state.previewColor='ton';state.current=3;state.view=0;state.volume=null;state.diameter=null;state.angle=null;state.categories.clear();state.process=new Set(['Tiefgezogen']);renderFilters();renderProducts();updateGallery();if($('#hero-info').innerHTML)showHeroInfo(productById(state.current))}
+function resetFilters(){state.color=null;state.previewColor='ton';state.current=3;state.view=0;state.volumes.clear();state.diameters.clear();state.angles.clear();state.categories.clear();state.process=new Set(fromRoundPotCategory ? [] : ['Tiefgezogen']);journeySearch='';renderFilters();renderProducts();updateGallery();if($('#hero-info').innerHTML)showHeroInfo(productById(state.current))}
 function updateFavorites(){const n=state.favorites.size;$('#favorites-count').textContent=n;$('#favorites-count').hidden=n===0}
 function toggleFavorite(id){id=Number(id);const had=state.favorites.has(id);had?state.favorites.delete(id):state.favorites.add(id);renderProducts();toast(had?'Artikel vom Merkzettel entfernt.':'Artikel auf den Merkzettel gesetzt.')}
 function showFavorites(){
@@ -236,9 +270,9 @@ $('#recommendations').innerHTML=recommendations.map(r=>`<article class="recommen
 document.addEventListener('click',event=>{
   const b=event.target.closest('button,a');if(!b)return;
   if(b.dataset.color){chooseColor(b.dataset.color);return}
-  if(b.dataset.diameter){const v=Number(b.dataset.diameter);state.diameter=state.diameter===v?null:v;renderFilters();renderProducts();return}
-  if(b.dataset.volume){state.volume=state.volume===b.dataset.volume?null:b.dataset.volume;renderFilters();renderProducts();return}
-  if(b.dataset.angle){const v=Number(b.dataset.angle);state.angle=state.angle===v?null:v;renderFilters();renderProducts();return}
+  if(b.dataset.diameter){toggleMetric(state.diameters, Number(b.dataset.diameter));return}
+  if(b.dataset.volume){toggleMetric(state.volumes, b.dataset.volume);return}
+  if(b.dataset.angle){toggleMetric(state.angles, Number(b.dataset.angle));return}
   if(b.dataset.galleryStep!==undefined){stepGallery(Number(b.dataset.galleryStep));return}
   if(b.dataset.modalView!==undefined){state.view=Number(b.dataset.modalView);updateGallery();showGalleryModal();$('#modal').querySelector(`[data-modal-view="${state.view}"]`)?.focus();return}
   if(b.dataset.view!==undefined){state.view=Number(b.dataset.view);updateGallery();if(state.view>0)showGalleryModal();return}
@@ -255,7 +289,7 @@ document.addEventListener('click',event=>{
   if(b.dataset.tab){activateTab(b.dataset.tab);return}
   if(b.dataset.remove!==undefined){state.favorites.delete(Number(b.dataset.remove));renderProducts();showFavorites();return}
   if(b.dataset.collectionRequest){showRequest(b.dataset.collectionRequest,[...state.favorites]);return}
-  if(b.dataset.searchResult!==undefined){closeModal();state.color=null;state.volume=null;state.diameter=null;state.categories.clear();state.process.clear();state.angle=null;activateTab('variants');renderFilters();renderProducts();selectProduct(b.dataset.searchResult);return}
+  if(b.dataset.searchResult!==undefined){closeModal();state.color=null;state.volumes.clear();state.diameters.clear();state.categories.clear();state.process.clear();state.angles.clear();journeySearch='';activateTab('variants');renderFilters();renderProducts();selectProduct(b.dataset.searchResult);return}
   if(b.dataset.localTab){event.preventDefault();closeModal();activateTab(b.dataset.localTab);$('#top').scrollIntoView({behavior:'smooth'});return}
   if(b.dataset.info){event.preventDefault();const info={Circular360:'Auf der bestehenden Produktseite ist Circular360 als eigene Nachhaltigkeitskategorie aufgeführt. Die Farb- und Artikelzuordnung wird hier aus dieser Seite übernommen.',Baseline:'Baseline ist eine der auf der aktuellen VCG-Produktseite angebotenen Nachhaltigkeitskategorien.',Recyclable:'Im XD-Entwurf vorgesehen. Auf der aktuellen VCG-Produktseite ist keine Variante dieser Kategorie hinterlegt.'};openModal(b.dataset.info,`<p>${info[b.dataset.info]}</p>`);return}
   if(b.id==='collapse-filter'){setFilterCollapsed(!state.filterCollapsed);return}
@@ -285,7 +319,10 @@ document.addEventListener('submit',event=>{
 });
 $('.tabs').addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const tabs=$$('[data-tab]');let i=tabs.findIndex(b=>b.getAttribute('aria-selected')==='true');i=event.key==='Home'?0:event.key==='End'?2:(i+(event.key==='ArrowRight'?1:2))%3;activateTab(tabs[i].dataset.tab);tabs[i].focus()});
 $('#modal').addEventListener('click',event=>{if(event.target!==$('#modal'))return;const r=$('#modal').getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeModal()});
-renderFilters();renderProducts();updateGallery();
+renderFilters();renderProducts();
+const firstJourneyProduct = fromRoundPotCategory ? filteredProducts()[0] : null;
+if (firstJourneyProduct) selectProduct(firstJourneyProduct.index, false);
+else updateGallery();
 const deepLink=location.hash.match(/^#article-(\d+)$/);if(deepLink&&productById(deepLink[1])){resetFilters();selectProduct(deepLink[1],false);requestAnimationFrame(()=>$(`#article-${deepLink[1]}`)?.scrollIntoView())}
 if(document.modelContext?.registerTool){
   const lifecycle=new AbortController();

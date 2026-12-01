@@ -4,21 +4,25 @@
   const rectangular=document.body.classList.contains('bp-v2');
   const accessory=!!window.ACCESSORY_CONFIG;
   const st=document.body.classList.contains('st-page');
-  const root=rectangular?'../':'';
+  const series=document.body.dataset.seriesMarketing;
+  const marketing=window.TEKUSeriesMarketing?.[series];
+  const rounds=series==='VCG';
+  const modal=document.querySelector('#modal');
   const arrow=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${n<0?'m15 5-7 7 7 7':'m9 5 7 7-7 7'}"/></svg>`;
   const rimText='Der ausgeprägte Kronenrand unterstützt die sichere Handhabung und die Verarbeitung mit automatischen Absetz- und Rücksystemen.';
-  const floorText='Die Öffnungen und das Bodenprofil unterstützen die Be- und Entwässerung des Topfes.';
+  const floorText='Multilochprofilboden IV. Die Öffnungen und das Bodenprofil unterstützen die Be- und Entwässerung des Topfes.';
+  const roundDetails=[{src:'assets/vcg-slide2.png',label:'Bodenkonstruktion',note:floorText},{src:'assets/vcg-slide3.png',label:'Randansicht',note:rimText}];
   function media(p){
     const first={src:productImage(p),label:'Produktansicht',note:selectedVariant(p).color};
     if(accessory)return [first,...(p.media||[])];
-    if(!rectangular)return [first,{src:'assets/vcg-slide2.png',label:'Bodenkonstruktion',note:floorText},{src:'assets/vcg-slide3.png',label:'Randansicht',note:rimText}];
+    if(!rectangular)return [first,...roundDetails];
     const extras=[];
     if(p.floor)extras.push({src:p.floor,label:'Bodenansicht',note:'Bodenkonstruktion · '+p.name});
     if(st)extras.push({src:'assets/21298-teku-mehrwert-stabilitaet-boden-lgcup-st-dst.webp',label:'Bodenansicht',note:'Bodendetail der Serie ST · Serienillustration'});
     if(st&&/^ST (2840|3156)(?:[\s/\-]|$)/.test(p.name))extras.push({src:'assets/21311-teku-mehrwert-verkaufsfoerderung-etiketten-pt.webp',label:'Etikettenschlitz',note:'Etikettenschlitz · Serienillustration'});
     return [first,...extras,...(p.detailImages||[])];
   }
-  if(accessory){
+  if(accessory&&!marketing){
     const baseGallery=updateGallery;
     updateGallery=function(){
       const requestedView=state.view;baseGallery();const p=productById(state.current),items=media(p);state.view=Math.max(0,Math.min(items.length-1,requestedView));const item=items[state.view];
@@ -37,35 +41,149 @@
     },true);
     updateGallery();
   }
-  showGalleryModal=function(){
-    const p=productById(state.current),items=media(p);state.view=Math.max(0,Math.min(items.length-1,state.view));
-    const item=items[state.view];
-    openModal(p.name+' · '+item.label,`<div class="unified-gallery"><button class="unified-gallery-arrow" data-detail-step="-1" aria-label="Vorherige Ansicht" ${items.length<2?'disabled':''}>${arrow(-1)}</button><img class="modal-image" src="${escapeHTML(item.src)}" alt="${escapeHTML(p.name+' · '+item.label)}"><button class="unified-gallery-arrow" data-detail-step="1" aria-label="Nächste Ansicht" ${items.length<2?'disabled':''}>${arrow(1)}</button></div><div class="gallery-modal-tabs" role="group" aria-label="Produktansichten">${items.map((x,i)=>`<button data-detail-view="${i}" aria-pressed="${state.view===i}" class="${state.view===i?'active':''}">${escapeHTML(x.label)}</button>`).join('')}</div><p class="gallery-note detail-description">${escapeHTML(item.note||'')}</p>`);
-    document.querySelector('#modal').classList.add('product-image-dialog');
-  };
-  document.querySelector('#modal').addEventListener('close',()=>document.querySelector('#modal').classList.remove('product-image-dialog'));
-  function move(step,view){
-    const count=media(productById(state.current)).length;
-    state.view=view??(state.view+step+count)%count;updateGallery();showGalleryModal();
-    document.querySelector(view===undefined?`[data-detail-step="${step}"]`:`[data-detail-view="${view}"]`)?.focus();
+  let dialogGallery=null;
+  let heroView=0;
+  let heroItems;
+
+  function openImageGallery(name, items, view, followsHero=false) {
+    dialogGallery={name,items,view:Math.max(0,Math.min(items.length-1,view)),followsHero};
+    renderImageDialog();
   }
+
+  function renderImageDialog() {
+    const {name,items,view}=dialogGallery;
+    const item=items[view];
+    const title=name+' · '+item.label;
+    const arrows=items.length>1;
+    openModal(title,`<div class="unified-gallery"><button class="unified-gallery-arrow" data-detail-step="-1" aria-label="Vorherige Ansicht" ${arrows?'':'disabled'}>${arrow(-1)}</button><img class="modal-image" src="${escapeHTML(item.src)}" alt="${escapeHTML(title)}"><button class="unified-gallery-arrow" data-detail-step="1" aria-label="Nächste Ansicht" ${arrows?'':'disabled'}>${arrow(1)}</button></div><div class="gallery-modal-tabs" role="group" aria-label="Produktansichten">${items.map((entry,i)=>`<button data-detail-view="${i}" aria-pressed="${view===i}" class="${view===i?'active':''}">${escapeHTML(entry.label)}</button>`).join('')}</div><p class="gallery-note detail-description">${escapeHTML(item.note||'')}</p>`);
+    modal.classList.add('product-image-dialog');
+  }
+
+  if(marketing){
+    const hero=document.querySelector('.gallery-card');
+    const info=document.querySelector('#hero-info');
+    const product=productById(state.current);
+    const heroName=series==='MHB'?'TEKU Hänger':series;
+    heroItems=rounds
+      ? [{src:'assets/vcg-circular-ton-grau-pr.png',label:'Produktansicht',note:'Circular ton/grau'},...roundDetails]
+      : media(product);
+    info.classList.add('series-marketing');
+    info.innerHTML=`<h2>${escapeHTML(marketing.title)}</h2><p>${escapeHTML(marketing.text)}</p><ul>${marketing.benefits.map(benefit=>`<li>${escapeHTML(benefit)}</li>`).join('')}</ul>`;
+    if(typeof showHeroInfo==='function')showHeroInfo=()=>{};
+
+    const mainImage=hero.querySelector('#main-image');
+    const caption=hero.querySelector('.gallery-view-caption');
+    const progress=hero.querySelector('#gallery-progress-bar');
+    const rail=hero.querySelector('.thumbnails');
+    rail.innerHTML=heroItems.map((item,index)=>`<button type="button" class="thumbnail" data-fixed-view="${index}" aria-label="${escapeHTML(item.label)}" aria-pressed="false"><img ${index===0?'id="front-thumbnail"':''} src="${escapeHTML(item.src)}" alt=""></button>`).join('');
+    rail.hidden=heroItems.length<2;
+    hero.querySelectorAll('.gallery-arrow').forEach(button=>button.hidden=heroItems.length<2);
+    progress.style.width=`${100/heroItems.length}%`;
+
+    let renderedView=-1;
+    updateGallery=function(){
+      if(renderedView===heroView)return;
+      renderedView=heroView;
+      const item=heroItems[heroView];
+      mainImage.src=item.src;
+      mainImage.alt=heroName+' · '+item.label;
+      mainImage.hidden=false;
+      const unavailable=hero.querySelector('#image-unavailable');
+      if(unavailable)unavailable.hidden=true;
+      progress.style.transform=`translateX(${heroView*100}%)`;
+      rail.querySelectorAll('button').forEach((button,index)=>{
+        button.classList.toggle('active',index===heroView);
+        button.setAttribute('aria-pressed',String(index===heroView));
+      });
+      if(caption)caption.textContent=heroView?item.label:'';
+    };
+
+    function moveHero(step,view){
+      heroView=view??(heroView+step+heroItems.length)%heroItems.length;
+      updateGallery();
+    }
+    hero.addEventListener('click',event=>{
+      const button=event.target.closest('[data-fixed-view],[data-gallery-step],[data-review-gallery],[data-action="zoom"],.main-image-button');
+      if(!button)return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if(button.hasAttribute('data-fixed-view')){
+        moveHero(0,Number(button.dataset.fixedView));
+        if(rounds&&heroView>0)openImageGallery(heroName,heroItems,heroView);
+      }else if(button.hasAttribute('data-gallery-step')||button.hasAttribute('data-review-gallery')){
+        moveHero(Number(button.dataset.galleryStep??button.dataset.reviewGallery));
+      }else openImageGallery(heroName,heroItems,heroView);
+    },true);
+    hero.addEventListener('keydown',event=>{
+      if(!['ArrowLeft','ArrowRight'].includes(event.key))return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      moveHero(event.key==='ArrowRight'?1:-1);
+    },true);
+    updateGallery();
+  }
+
+  showGalleryModal=function(){
+    if(marketing){
+      openImageGallery(series==='MHB'?'TEKU Hänger':series,heroItems,heroView);
+      return;
+    }
+    const p=productById(state.current);
+    openImageGallery(p.name,media(p),state.view,true);
+  };
+  modal.addEventListener('close',()=>{
+    modal.classList.remove('product-image-dialog');
+    dialogGallery=null;
+  });
+
+  function move(step,view){
+    if(!dialogGallery)return;
+    const count=dialogGallery.items.length;
+    dialogGallery.view=view??(dialogGallery.view+step+count)%count;
+    if(dialogGallery.followsHero){
+      state.view=dialogGallery.view;
+      updateGallery();
+    }
+    renderImageDialog();
+    modal.querySelector(view===undefined?`[data-detail-step="${step}"]`:`[data-detail-view="${view}"]`)?.focus();
+  }
+
   document.addEventListener('click',event=>{
-    const b=event.target.closest('[data-technical-view],[data-detail-step],[data-detail-view]');if(!b)return;
-    event.preventDefault();event.stopImmediatePropagation();
-    if(b.hasAttribute('data-technical-view')){state.current=Number(b.dataset.id);state.view=Number(b.dataset.technicalView);updateGallery();showGalleryModal();return;}
-    move(Number(b.dataset.detailStep),b.hasAttribute('data-detail-view')?Number(b.dataset.detailView):undefined);
+    const button=event.target.closest('[data-technical-view],[data-detail-step],[data-detail-view]');
+    if(!button)return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if(button.hasAttribute('data-technical-view')){
+      const p=productById(button.dataset.id), view=Number(button.dataset.technicalView);
+      if(marketing)openImageGallery(p.name,media(p),view);
+      else{
+        state.current=p.index;
+        state.view=view;
+        updateGallery();
+        showGalleryModal();
+      }
+      return;
+    }
+    move(Number(button.dataset.detailStep),button.hasAttribute('data-detail-view')?Number(button.dataset.detailView):undefined);
   },true);
-  document.querySelector('#modal').addEventListener('keydown',event=>{
-    if(!document.querySelector('.unified-gallery')||!['ArrowLeft','ArrowRight'].includes(event.key))return;
-    event.preventDefault();event.stopImmediatePropagation();move(event.key==='ArrowRight'?1:-1);
+
+  modal.addEventListener('keydown',event=>{
+    if(!modal.querySelector('.unified-gallery')||!['ArrowLeft','ArrowRight'].includes(event.key))return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    move(event.key==='ArrowRight'?1:-1);
   },true);
+
   const previousDetail=renderDetail;
   renderDetail=function(p,type){
     const html=previousDetail(p,type);if(type!=='technical')return html;
     const template=document.createElement('template');template.innerHTML=html;
     const fig=template.content.querySelector('.technical-figure');if(!fig)return html;
     fig.querySelector('.product-detail-images')?.remove();
-    if(!rectangular){
+    if(rounds){
+      const image=productImage(p).split('/').pop().replace(/\.[^.]+$/,'.webp');
+      fig.innerHTML=`<button class="technical-composite" data-technical-view="0" data-id="${p.index}" aria-label="${escapeHTML(p.name)} · Produktansicht vergrößern"><img src="assets/technical-composites/${escapeHTML(image)}" alt="${escapeHTML(p.name)} mit Multilochprofilboden IV (1)" loading="lazy"></button><figcaption><button data-technical-view="1" data-id="${p.index}"><b class="detail-number feature-highlight" aria-hidden="true">1</b> Multilochprofilboden IV</button></figcaption>`;
+    }else if(!rectangular){
       // One raster image contains the original product and both circular details.
       // Numbered captions remain separate, accessible links into the dialog.
       fig.innerHTML=`<button class="technical-composite" data-technical-view="0" data-id="${p.index}" aria-label="${escapeHTML(p.name)} · Produktansicht vergrößern"><img src="assets/technical-composites/${escapeHTML(productImage(p).split('/').pop())}" alt="${escapeHTML(p.name)} mit Kronenrand (1) und Multilochprofilboden IV (2)"></button><figcaption><button data-technical-view="2" data-id="${p.index}"><b class="detail-number">1</b> Kronenrand</button><button data-technical-view="1" data-id="${p.index}"><b class="detail-number ${p.name==='VCG 11'?'feature-highlight':''}" ${p.name==='VCG 11'?'title="Neuheiten-Markierung als Designbeispiel · TEKU-Freigabe offen"':''}>2</b> Multilochprofilboden IV</button><small>Produktansicht: ${escapeHTML(selectedVariant(p).color)}<br>Detailabbildungen in Circular ton/grau</small></figcaption>`;

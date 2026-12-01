@@ -1,7 +1,7 @@
 # TEKU Website – verbindliche Übergabe für die Clickdummys
 
-**Dokumentrevision:** 21 · **Stand:** 01.12.2026
-**Ausgangsbasis dieser Änderung:** a67f61b; aktuelle Änderungen siehe README-Changelog
+**Dokumentrevision:** 22 · **Stand:** 01.12.2026
+**Ausgangsbasis dieser Änderung:** cf6f777; aktuelle Änderungen siehe README-Changelog
 **Repository:** https://github.com/areich135/GPT · **Arbeitsbranch:** main
 
 Diese Übergabe soll einen neuen Chat arbeitsfähig machen, ohne den gesamten alten Verlauf zu laden. Sie beschreibt den freigegebenen Stand, die bewussten Unterschiede zwischen den Produktbereichen und die Grenzen des Dummys. Vor jeder Aufgabe den aktuellen Remote-Stand prüfen: Eine im ChatGPT-Projekt hochgeladene Kopie kann älter sein als die Datei im Repository.
@@ -45,7 +45,7 @@ Keine erfundenen Produktdaten, Patenttexte, Siegel, Bilder, Verkaufsargumente od
 | Stockhalter, Serie SH | V1 | sh/ | https://areich135.github.io/GPT/sh/?version=v1 |
 | Stützgitter, Serie STG | V1 | stg/ | https://areich135.github.io/GPT/stg/?version=v1 |
 
-Der Umschalter hat acht Produktdetail-Entwürfe und den eigenen Reiter „Kategorie Rundtöpfe“. Die Kategorie V1 zeigt 19 Serien nach Adobe XD und leitet für VCG zum bestehenden V12-Entwurf weiter. ST V1 ist ein eigener Datenbestand und eine eigene Seite. GP ist nicht umgesetzt. BP nicht als Tray-Sortiment umdeuten.
+Der Umschalter hat acht Produktdetail-Entwürfe und den eigenen Reiter „Kategorie Rundtöpfe“. Die Kategorie V1 zeigt 19 Serien nach Gretas 100-%-Screenshots. Sie öffnet VCG V12 im Variantenbereich mit der gewählten Filterkombination und Maßeinheit. Dort erscheinen nur passende Artikel. Die grünen Punkte zeigen die übernommenen Filtergruppen. Der direkte VCG-Aufruf verwendet weiterhin seine bisherigen Standardfilter. ST V1 ist ein eigener Datenbestand und eine eigene Seite. GP ist nicht umgesetzt. BP nicht als Tray-Sortiment umdeuten.
 
 Frühere Rundtopf-Stände V1–V11 liegen unter versions/v1/ bis versions/v11/. Frühere BP-Stände V1–V5 liegen unter bp/versions/. Die aktuellen Stände liegen gerade nicht unter versions/v12/ oder bp/versions/v6/. Die Zuordnung steuert version-switch.js.
 
@@ -235,11 +235,11 @@ Farbfilter oder Variantenwahl verwenden vorhandene Farbfotos. Boden-/Randdetails
 
 Unterbereiche: Maße, Verpackungsdaten, Stellflächenrechner.
 
-Produktbild und runde Detailansichten sind seit 19.11.2026 **eine einzige PNG-Komposition** aus Originalfotos (`assets/technical-composites/`, optional reproduzierbar über `scripts/build-vcg-composites.cjs` mit sharp). Gestaltung und Kreispositionen aus dem vorhandenen Raster übernommen; kein künstlich gezeichneter Topf. Ganze Bildfläche öffnet Produktansicht. Die getrennten beschrifteten Buttons „1 Kronenrand“ / „2 Multilochprofilboden IV“ öffnen direkt Rand/Boden; kurze Erklärtexte ersetzen die bisherige Farbbeschreibung im Dialog. Originalfarben sind im Alttext/Bildhinweis weiter erkennbar. `product-details.js/css` ist der abschließende Adapter aller sechs aktuellen Seiten, Archive laden ihn nicht.
+Die technische VCG-Ansicht zeigt den Topf und einen Kreis mit Multilochprofilboden IV als eine Bilddatei. Die magentafarben eingefasste Nummer 1 liegt am Kreis und in der Beschriftung. Die aktuellen WebP-Kompositionen stammen aus Originalfotos (reproduzierbar mit `scripts/build-vcg-composites.cjs` und sharp). Die ganze Bildfläche öffnet die konkrete SKU in der Produktansicht. Die Beschriftung öffnet direkt die Bodenkonstruktion. Das Modal bietet zusätzlich die Randansicht und erklärt beide Details. Referenz-Details stammen aus Circular ton/grau.
 
-Referenz-Detailbilder sind Circular ton/grau. Diese Kennzeichnung steht bei der technischen Komposition und in den Bildinformationen; der Dialog verwendet nun fachliche Kurzbeschreibungen. Fehlende artikelbezogene Detailfotos oder Patentangaben nicht nachzeichnen/erfinden.
+Die Maßtabelle verwendet „Pflanztopfbreite“, „Pflanztopfhöhe“ und „Pflanztopfvolumen“. Die Einheit steht an der Benennung und wechselt mit dem vorhandenen Schalter. Verpackungsdaten stehen in vier ausgeschriebenen Zeilen. Die Kurzmaße in der SKU-Zeile haben keine senkrechten Trennlinien.
 
-Vorhandene Fußnoten wie D/K stehen im geschlossenen Artikelbereich unter der Zeile. Ausschließlich VCG 12 D zeigt nach Nutzer-Vorlage vom 17.11. zusätzlich „PATENT PENDING“ und „D: Niedrige Ausführung“; nicht auf andere Artikel übertragen. VCG 11 demonstriert am Boden-Hinweis 2 eine magentafarbene Neuheiten-Markierung. Ein Tooltip an der markierten Nummer benennt den Beispielstatus; fachliche Freigabe durch TEKU offen. Klick auf die nummerierte Boden-Beschriftung öffnet seit 19.11. direkt die Bodenansicht. Der Kronenrand ist Standard und wird nicht als neu markiert. Die technische Komposition bleibt ein einzelnes statisches Bild; keine separat animierten Bildkreise. Verpackungszahlen bleiben verständlich als Text mit Einheiten/Bezeichnungen dargestellt.
+Vorhandene D/K-Hinweise und „PATENT PENDING“ bei VCG 12 D bleiben artikelbezogen. Das obere Karussell zeigt auf Serienebene den festen Topf in Circular ton/grau, den Boden und den Rand.
 
 ### 6.4 Passende Trays
 
@@ -394,7 +394,7 @@ Vorlagen aus früheren Chats sind nicht automatisch im neuen Chat verfügbar. Da
 
 `st/source-data.json` enthält den bereinigten öffentlichen Produktextrakt vom 13.11.2026, ohne Seitenkonfiguration oder Zugangsschlüssel. 30 ST-Artikel, je eine Variante Circular grau / Circular360 mit originaler Bestellnummer und artikelbezogenen Zertifikaten; 372 passende Topfzuordnungen. Alle 69 genutzten Originalassets liegen lokal, mit Herkunft und SHA-256 in `st/asset-manifest.json`. `st/SOURCE.md` dokumentiert die Feldnummern, Datenlücken und Bildverwendung.
 
-Filterreihenfolge gemäß Vertriebsumfrage: Abmessungen Tray, Töpfe pro Tray, CC-Lage / Transport, Farbe, Nachhaltigkeitskategorie. Die Maßtabelle zeigt Länge, Breite, Höhe, Töpfe pro Tray, Trays pro CC-Lage und Töpfe pro CC-Lage in dieser Reihenfolge. Die Verpackungstabelle führt „Trays unterverpackt auf Palette“. Längere Filterlisten bieten „weitere Größen laden“. Einzige Quellfarbe/-kategorie nicht künstlich erweitern.
+Filterreihenfolge gemäß Vertriebsumfrage: Abmessungen Tray, Töpfe pro Tray, CC-Lage / Transport, Farbe, Nachhaltigkeitskategorie. Die Maßtabelle zeigt „Länge Tray A“, „Breite Tray B“, „Höhe Tray C“, „Pflanztöpfe pro Tray“, „Trays pro CC-Lage“ und „Pflanztöpfe pro CC-Lage“ in dieser Reihenfolge. Äußere Maße tragen die Einheit an der Benennung. ST 2840/8-13 hat im öffentlichen Datensatz keinen belegten Wert für Pflanztöpfe pro CC-Lage. Das Feld zeigt „Keine Angabe“. Die Verpackungstabelle führt „Trays unterverpackt auf Palette“. Längere Filterlisten bieten „weitere Größen laden“. Einzige Quellfarbe/-kategorie nicht künstlich erweitern.
 
 „Passende Töpfe“ verwendet ausschließlich `p.fitting` des gewählten ST-Artikels; maximal fünf nebeneinander, seitliche blaue Winkel, exakt ein Produkt pro Klick, Füllbalken ab links, Anfang/Ende deaktiviert. Ein Produkt: voller Balken, beide Pfeile aus. Original-Produktlinks öffnen sich in neuem Tab. Hero/Zoom nutzen das jeweilige Quellfoto. Seit 17.11. ergänzt eine ausdrücklich als Serienillustration gekennzeichnete originale Bodendetail-Illustration die Galerie und die technischen Daten; sie ist kein artikelgenaues ST-Bodenfoto. Die originale Etikettenschlitz-Illustration erscheint nur bei ST 2840 / ST 3156, ebenso der Sternchenhinweis „Mit Etikettenschlitz“. Diese Reihen nennt die Originalseite (erneut geprüft 17.11.); die endgültige SKU-Zuordnung durch TEKU/PIM bleibt abzustimmen. Keine Etikettenschlitzgrößen ergänzen. Vorteilsbilder und Texte berücksichtigen die Quellunterschiede Standard/B/D und die Etikettenaufnahmen bestimmter Modelle.
 
@@ -413,6 +413,23 @@ BP/ST zeigen Bodenbilder im Kreis und den gleichen umschaltbaren Bilddialog wie 
 `sh/data.js` und `stg/data.js` nutzen den gemeinsamen Zubehör-Renderer. Drei direkte SKU-Bereiche in Quellenreihenfolge: Varianten (einfarbiger Farbfächer), Passende Rundtöpfe (Originalpiktogramm) und Verpackungsdaten (beschriftete Zeilen). SH hat keine Quellmaße und zeigt daher keinen Einheitenschalter. STG zeigt Durchmesser und Höhe in der SKU-Zeile, im Hero und als Filter mit cm/inch. Beide behalten Bilddialog, Merkliste und simulierte Muster-/Angebotsanfrage.
 
 Die neun STG-Artikel und 44 Zuordnungen bilden den Stand der deutschen Produktseite vom 26.11.2026 ab. SH 17 und SH 19 zeigen je sechs Töpfe. Für SH 17 ist MCI 17 als Demo-Zuordnung gekennzeichnet. Die übrigen SH-Kacheln sind anhand des TEKU-Katalogs 2026 ausgewählt. Quellen, Originalfelder und Einschränkungen stehen in `accessories/SOURCE.md`.
+
+### 9.4 Serienköpfe und Marketingquellen
+
+`series-marketing.js` enthält den bereitgestellten VCG-Text und eigene B2B-Texte für die übrigen sieben aktuellen Produktseiten. Die Auswahl erfolgt über `data-series-marketing`. `product-details.js` hält die Startbilder und den Zustand des Serienkarussells unabhängig vom SKU-Zustand. Der technische Bilddialog verwendet weiterhin das Bild und die verfügbaren Details des angeklickten Artikels. BP und ST zeigen die vorhandene Bodenansicht als Kreis und öffnen die Produktansicht beim Klick auf das Hauptbild. ST-Bodendetails bleiben als Serienillustration gekennzeichnet.
+
+| Serie | Quellen der Marketingaussagen |
+|---|---|
+| VCG | Bereitgestellter Text vom 01.12.2026 |
+| BP | [Produktseite BP](https://www.poeppelmann.com/de/teku/produkte/bp-jungpflanzen-und-baumschulpaletten) und TEKU-Katalog 2026, Seiten 102–104, 109 |
+| ST | [Produktseite ST](https://www.poeppelmann.com/de/teku/produkte/st-transport-und-kulturtrays) |
+| MAO | [Produktseite MAO](https://www.poeppelmann.com/de/teku/produkte/mao-ampeln) und TEKU-Katalog 2026, Seiten 66 und 123 |
+| MUK | [Produktseite MUK](https://www.poeppelmann.com/de/teku/produkte/muk-untersetzer) und TEKU-Katalog 2026, Seite 64 |
+| MHB / MHI / A | TEKU-Katalog 2026, Seite 66 |
+| SH | [Produktseite SH](https://www.poeppelmann.com/de/teku/produkte/sh-stockhalter) und TEKU-Katalog 2026, Seite 47 |
+| STG | [Produktseite STG](https://www.poeppelmann.com/de/teku/produkte/stg-stuetzgitter) |
+
+[Katalog TEKU 2026](https://static.poeppelmann.com/assets/712404/teku-katalog-de-2026.pdf).
 
 ## 10. Fehlende Funktionen und noch offene Arbeit
 

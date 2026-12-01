@@ -2,37 +2,43 @@
 
 (() => {
   const colors = [
-    ['Circular ton/grau', '#b77746'],
-    ['Circular taupe/grau', '#a49a85'],
-    ['Circular weiß/grau', '#e3e1d9'],
-    ['Circular ultramarin/grau', '#315576'],
-    ['Circular brombeer/grau', '#673761'],
-    ['Circular lavendel/grau', '#81708c'],
-    ['Circular pink/grau', '#d15d9a'],
-    ['Circular orange/grau', '#de832f'],
-    ['Circular gelb/grau', '#d5ba31'],
-    ['Circular hellgrün/grau', '#99b775'],
-    ['Circular grün/grau', '#305141'],
-    ['Circular rot/grau', '#a92537'],
-    ['Baseline grau', '#777876'],
-    ['Baseline anthrazit', '#474948'],
-    ['Recyclable transparent', '#ececec']
+    ['Circular ton/grau', '#884f35'],
+    ['Circular taupe/grau', '#6a6056'],
+    ['Circular weiß/grau', '#e4e3e4'],
+    ['Circular ultramarin/grau', '#324d6a'],
+    ['Circular brombeer/grau', '#431d4c'],
+    ['Circular lavendel/grau', '#5e4169'],
+    ['Circular pink/grau', '#a43d66'],
+    ['Circular orange/grau', '#bb6129'],
+    ['Circular gelb/grau', '#c19f24'],
+    ['Circular hellgrün/grau', '#799046'],
+    ['Circular grün/grau', '#21362d'],
+    ['Circular rot/grau', '#881a1f'],
+    ['Baseline grau', '#565656'],
+    ['Baseline anthrazit', '#414444'],
+    ['Recyclable transparent', '#cac7c8']
   ];
   const volumeRanges = [
-    { min: 0, max: 0.49 },
-    { min: 0.5, max: 0.99 },
-    { min: 1, max: 1.99 },
-    { min: 2, max: 5 },
-    { min: 5, max: Infinity }
+    { id: 'small', min: 0, max: 0.49 },
+    { id: 'medium', min: 0.5, max: 0.99 },
+    { id: 'one', min: 1, max: 1.99 },
+    { id: 'large', min: 2, max: 5 },
+    { id: 'extra', min: 5, max: Infinity }
   ];
 
   const firstPageSize = 14;
-  const initialDiameters = [5, 5.5, 6, 7, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.4];
+  const initialAngles = [4, 4.5, 4.75, 5, 6, 8];
+  const referenceDiameters = [
+    5, 5.5, 6, 7, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.4, 11.5, 12, 13, 14,
+    14.7, 15, 16, 16.8, 17, 18, 18.7, 19, 20, 21, 22, 23, 24, 26, 27, 29,
+    31, 33, 37, 40, 45, 50
+  ];
+  const initialDiameters = referenceDiameters.slice(0, 12);
   const number = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });
   const sortNumbers = values => [...new Set(values)].sort((a, b) => a - b);
   const catalogDiameters = ROUND_POT_SERIES.flatMap(series => series.articles.map(article => article.diameter));
-  const diameters = sortNumbers([...initialDiameters, ...catalogDiameters.filter(Number.isFinite)]);
-  const angles = sortNumbers([4.5, 4.75, ...ROUND_POT_SERIES.map(series => series.angle)]);
+  const diameters = sortNumbers([...referenceDiameters, ...catalogDiameters.filter(Number.isFinite)]);
+  const angles = sortNumbers([...initialAngles, ...ROUND_POT_SERIES.map(series => series.angle)]);
   const $ = id => document.getElementById(id);
   const facetPanel = document.querySelector('.facet-panel');
   const results = $('result-grid');
@@ -40,6 +46,7 @@
   const filterToggle = facetPanel.querySelector('.facet-toggle');
   const filterReset = facetPanel.querySelector('.facet-reset');
   const sizeMore = $('size-more');
+  const angleMore = $('angle-more');
   const searchForm = $('header-search');
   const searchInput = $('series-search');
   const searchToggle = $('search-toggle');
@@ -58,6 +65,9 @@
   let unit = 'cm';
   let search = '';
   let showAllDiameters = false;
+  let showAllAngles = false;
+  let openHelp = null;
+  let helpPinned = false;
   let resultLimit = firstPageSize;
 
   function displayDiameter(value) {
@@ -100,7 +110,8 @@
     swatch.style.setProperty('--swatch-color', hex);
     const label = document.createElement('span');
     const [category, ...shade] = name.split(' ');
-    const [base, trim] = shade.join(' ').replace('ultramarin', 'blau').split('/');
+    const displayShade = shade.join(' ').replace('ultramarin', 'blau');
+    const [base, trim] = displayShade.split('/');
     label.append(category, document.createElement('br'), base);
     if (trim) label.append('/', document.createElement('wbr'), trim);
     button.append(swatch, label);
@@ -128,6 +139,21 @@
     panel.hidden = !open;
   }
 
+  function setHelp(button, open) {
+    const panel = $(button.getAttribute('aria-controls'));
+    setDisclosure(button, panel, open);
+    if (open) button.setAttribute('aria-describedby', panel.id);
+    else button.removeAttribute('aria-describedby');
+    openHelp = open ? button : null;
+    if (!open) helpPinned = false;
+  }
+
+  function updateMoreButton(button, open, hasMore) {
+    button.hidden = !hasMore;
+    button.setAttribute('aria-expanded', open);
+    button.textContent = open ? 'weniger Größen anzeigen' : 'weitere Größen laden';
+  }
+
   function setFilterOpen(open) {
     setDisclosure(filterToggle, $('facet-groups'), open);
     facetPanel.parentElement.classList.toggle('is-collapsed', !open);
@@ -151,15 +177,15 @@
     }
     for (const [angle, button] of angleButtons) {
       button.textContent = number.format(angle) + '°';
+      button.hidden = !showAllAngles && !initialAngles.includes(angle) && !selections.angle.has(angle);
     }
     for (const [key, buttons] of Object.entries({ diameter: diameterButtons, volume: volumeButtons, angle: angleButtons })) {
       for (const [value, button] of buttons) {
         button.setAttribute('aria-pressed', selections[key].has(value));
       }
     }
-    sizeMore.hidden = diameters.length <= initialDiameters.length;
-    sizeMore.setAttribute('aria-expanded', showAllDiameters);
-    sizeMore.textContent = showAllDiameters ? 'weniger Größen anzeigen' : 'weitere Größen laden';
+    updateMoreButton(sizeMore, showAllDiameters, diameters.length > initialDiameters.length);
+    updateMoreButton(angleMore, showAllAngles, angles.length > initialAngles.length);
   }
 
   function selectedOrAll(group, value) {
@@ -196,11 +222,26 @@
     return matches;
   }
 
+  function seriesLink(series) {
+    if (series.code !== 'VCG') return series.url;
+    const url = new URL(series.url, location.href);
+    const params = url.searchParams;
+    params.set('from', 'round-pot-category');
+    params.set('unit', unit);
+    if (color) params.set('color', color);
+    if (search) params.set('q', search);
+    for (const [group, values] of Object.entries(selections)) {
+      for (const value of values) params.append(group, group === 'volume' ? volumeRanges[value].id : value);
+    }
+    url.hash = 'variants-panel';
+    return url.href;
+  }
+
   function createCard({ series, articles, variants }, index) {
     const card = $('product-template').content.firstElementChild.cloneNode(true);
     const image = card.querySelector('img');
     const colorImage = color && variants.find(variant => variant.image);
-    card.href = series.url;
+    card.href = seriesLink(series);
     image.src = colorImage?.image || series.image;
     if (colorImage) image.alt = colorImage.color;
     image.loading = index < 3 ? 'eager' : 'lazy';
@@ -266,20 +307,49 @@
     } else if (button === filterReset) {
       for (const values of Object.values(selections)) values.clear();
       for (const checkbox of facetPanel.querySelectorAll('input:checked')) checkbox.checked = false;
-      for (const info of facetPanel.querySelectorAll('.info-button[aria-expanded="true"]')) {
-        setDisclosure(info, $(info.getAttribute('aria-controls')), false);
-      }
       color = null;
       search = '';
       searchInput.value = '';
       showAllDiameters = false;
+      showAllAngles = false;
       applyFilters();
     } else if (button === sizeMore) {
       showAllDiameters = !showAllDiameters;
       updateFilters();
+    } else if (button === angleMore) {
+      showAllAngles = !showAllAngles;
+      updateFilters();
     } else if (button.classList.contains('info-button')) {
-      setDisclosure(button, $(button.getAttribute('aria-controls')), button.getAttribute('aria-expanded') === 'false');
+      const close = openHelp === button && helpPinned;
+      if (openHelp) setHelp(openHelp, false);
+      if (!close) {
+        setHelp(button, true);
+        helpPinned = true;
+      }
     }
+  });
+
+  for (const anchor of facetPanel.querySelectorAll('.facet-help')) {
+    const button = anchor.querySelector('.info-button');
+    anchor.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse' || helpPinned || openHelp === button) return;
+      if (openHelp) setHelp(openHelp, false);
+      setHelp(button, true);
+    });
+    anchor.addEventListener('pointerleave', () => {
+      if (!helpPinned && openHelp === button) setHelp(button, false);
+    });
+  }
+
+  document.addEventListener('click', event => {
+    if (openHelp && !openHelp.parentElement.contains(event.target)) setHelp(openHelp, false);
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !openHelp) return;
+    const button = openHelp;
+    setHelp(button, false);
+    if (facetPanel.contains(document.activeElement)) button.focus();
   });
 
   resultMore.addEventListener('click', () => {

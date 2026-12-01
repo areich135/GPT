@@ -32,6 +32,14 @@ Die aktuellen Produktdetail-Entwürfe enthalten die rechten Listen für Muster, 
 
 ## Changelog
 
+### 01.12.2026 · Kategorie V1 nach Greta und Übergang zu VCG
+
+- 100-%-Vorlagen für Schrift, Foto- und Icon-Größen, Filter und Kartenabstände umgesetzt. Aktive Nachhaltigkeits- und Verfahrensfilter zeigen ein grünes Quadrat. Circular360, Baseline und Recyclable erhalten verankerte Tooltips. Die aktiven Maßfilter sind grün gefüllt.
+- Die VCG-Karte übergibt Farbe, Nachhaltigkeit, Verfahren, Durchmesser, Volumen, Konizität und Maßeinheit an VCG V12. Der kompakte Filter markiert die Auswahl. Die SKU-Liste zeigt die passenden Artikel.
+- VCG zeigt im Technikbereich eine Bildkomposition mit Multilochprofilboden IV. Produkt, Boden und Rand bleiben im Bilddialog erreichbar. VCG, ST und BP verwenden abgestimmte Maß- und Verpackungszeilen. Verpackungsdaten bestehen aus ausgeschriebenen Zeilen.
+- Acht aktuelle Produktseiten zeigen feste Marketingtexte und feste Serienbilder. Die Produktbilder im technischen Dialog gehören weiterhin zum ausgewählten Artikel. [Quellen der Serienbeschreibungen](docs/PROJECT_HANDOVER.md#94-serienköpfe-und-marketingquellen).
+- In Chromium geprüft: Kategorie bei 390, 768, 1440 und 1949 px, Filterübergabe und Serienköpfe aller acht Detailseiten. Bilddialoge, Maßeinheiten und Verpackungsreiter von VCG, ST und BP geprüft.
+
 ### 01.12.2026 · Kategorie Rundtöpfe V1
 
 - Neuer GitHub-Pages-Reiter „Kategorie Rundtöpfe“. Gretas XD-Zeichenfläche liefert die Reihenfolge der Filter, das Kartenraster und die grüne Beratungskarte. „Rundtöpfe“ ist in der Kategorie-Navigation weiß gefüllt.

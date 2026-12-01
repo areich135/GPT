@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TEKU · Kategorie Rundtöpfe · Entwurf V1</title>
   <link rel="stylesheet" href="../version-switch.css?v=20261023">
-  <link rel="stylesheet" href="category.css?v=1">
+  <link rel="stylesheet" href="category.css?v=20261201-xd">
   <script src="../version-switch.js?v=20261201-category"></script>
   <script defer src="../data.js"></script>
-  <script defer src="catalog.js?v=1"></script>
-  <script defer src="category.js?v=1"></script>
+  <script defer src="catalog.js?v=20261201-xd"></script>
+  <script defer src="category.js?v=20261201-xd"></script>
 </head>
 <body>
   <header class="site-header">
@@ -47,12 +47,12 @@
     </nav>
 
     <section class="category-intro" aria-labelledby="category-title">
-      <h1 id="category-title"><span>Rundtöpfe</span> für die professionelle Pflanzenanzucht</h1>
+      <h1 id="category-title"><span>Rundtöpfe – hier steht</span><br>eine SEO optimierte<br>Überschrift</h1>
       <div class="category-copy">
-        <p>Rundtöpfe und Container von TEKU für die Pflanzenanzucht. Finden Sie die passende Serie nach Durchmesser, Volumen, Konizität oder Farbe.</p>
-        <p>Entdecken Sie Rundtöpfe aus den Nachhaltigkeitskategorien Circular360®, Baseline® und Recyclable®.</p>
+        <p>Hier steht ein optimierter SEO Text, der die Töpfe erklärt und beispielsweise Produktvorteile auflistet.</p>
+        <p>Unser Produktprogramm ermöglicht mehr echte Kreislaufwirtschaft. Entdecken Sie, wie Baseline die Kreislaufwirtschaft ankurbelt und Circular360 den Materialkreislauf vollständig schließt. Beide Kategorien sind wie Recyclable zu 100 % recyclingfähig und das Material kann so im Kreislauf gehalten werden.</p>
       </div>
-      <img class="intro-photo" src="assets/rundtoepfe-xd.webp" alt="" width="82" height="104">
+      <img class="intro-photo" src="assets/rundtoepfe-xd.webp?v=20261201-xd" alt="" width="148" height="197">
     </section>
 
     <p id="result-count" class="result-count" role="status" aria-atomic="true"></p>
@@ -60,14 +60,14 @@
       <aside class="facet-panel" aria-label="Rundtopf-Filter">
         <div class="facet-actions">
           <button class="facet-toggle" type="button" aria-label="Filter einklappen" aria-controls="facet-groups" aria-expanded="true">
-            <img src="../assets/filter-toggle.svg" alt="" width="16" height="16"><span>einklappen</span>
+            <img src="../assets/filter-toggle.svg" alt="" width="24" height="24"><span>einklappen</span>
           </button>
           <button class="facet-reset" type="button">Filter zurücksetzen</button>
         </div>
 
         <div id="facet-groups">
           <section class="facet facet-unit" aria-labelledby="unit-label">
-            <h2 id="unit-label"><img src="../assets/filter-unit.svg" alt="">Maßeinheit</h2>
+            <h2 id="unit-label"><img src="../assets/filter-unit.svg" alt="">MAẞEINHEIT</h2>
             <div class="unit-switch" role="group" aria-labelledby="unit-label">
               <button type="button" data-unit="cm" aria-pressed="true">cm</button>
               <button type="button" data-unit="inch" aria-pressed="false">inch</button>
@@ -80,9 +80,27 @@
           <section class="facet" aria-labelledby="sustainability-label">
             <h2 id="sustainability-label"><img src="../assets/filter-recycling.svg" alt=""><span>Nachhaltigkeits<wbr>kategorie</span></h2>
             <div class="check-list" role="group" aria-labelledby="sustainability-label">
-              <div><label><input type="checkbox" name="category" value="Circular360">Circular360</label><button class="info-button" type="button" aria-label="Informationen zu Circular360" aria-expanded="false" aria-controls="info-circular">®</button><p class="facet-info" id="info-circular" hidden>Produkte aus Recyclingmaterial für den Wertstoffkreislauf.</p></div>
-              <div><label><input type="checkbox" name="category" value="Baseline">Baseline</label><button class="info-button" type="button" aria-label="Informationen zu Baseline" aria-expanded="false" aria-controls="info-baseline">®</button><p class="facet-info" id="info-baseline" hidden>Produkte mit einem hohen Anteil an Recyclingmaterial.</p></div>
-              <div><label><input type="checkbox" name="category" value="Recyclable">Recyclable</label><button class="info-button" type="button" aria-label="Informationen zu Recyclable" aria-expanded="false" aria-controls="info-recyclable">®</button><p class="facet-info" id="info-recyclable" hidden>Produkte, die auf Recyclingfähigkeit ausgelegt sind.</p></div>
+              <div class="category-filter-option">
+                <label><input type="checkbox" name="category" value="Circular360">Circular360</label>
+                <span class="facet-help">
+                  <button class="info-button" type="button" aria-label="Informationen zu Circular360" aria-expanded="false" aria-controls="info-circular"><span aria-hidden="true">i</span></button>
+                  <span class="facet-info" id="info-circular" hidden>Kreislaufschließend: Circular360 Produkte ermöglichen einen Produktlebenszyklus der nie endet. Von der Herstellung über die Nutzung bis hin zur Entsorgung und Wiederverwertung.</span>
+                </span>
+              </div>
+              <div class="category-filter-option">
+                <label><input type="checkbox" name="category" value="Baseline">Baseline</label>
+                <span class="facet-help">
+                  <button class="info-button" type="button" aria-label="Informationen zu Baseline" aria-expanded="false" aria-controls="info-baseline"><span aria-hidden="true">i</span></button>
+                  <span class="facet-info" id="info-baseline" hidden>Kreislauffördernd: Baseline ist unsere neue ressourcenschonende Alternative zu schwarzen und damit in gängigen Recyclingsystemen nicht recycelbaren Pflanztöpfen.</span>
+                </span>
+              </div>
+              <div class="category-filter-option">
+                <label><input type="checkbox" name="category" value="Recyclable">Recyclable</label>
+                <span class="facet-help">
+                  <button class="info-button" type="button" aria-label="Informationen zu Recyclable" aria-expanded="false" aria-controls="info-recyclable"><span aria-hidden="true">i</span></button>
+                  <span class="facet-info" id="info-recyclable" hidden>Kreislauffördernd: Die Pflanztöpfe dieser Produktkategorie sind bei Entsorgung über das Duale System zu 100 % recyclingfähig. Das bestätigt das Institut cyclos-HTP.</span>
+                </span>
+              </div>
             </div>
           </section>
           <section class="facet" aria-labelledby="process-label">
@@ -101,6 +119,7 @@
           <section class="facet" aria-labelledby="angle-label">
             <h2 id="angle-label"><img src="../assets/filter-conicity.svg" alt="">Konizität</h2>
             <div class="pill-grid" id="angle-filters" role="group" aria-labelledby="angle-label"></div>
+            <button type="button" id="angle-more" class="more-sizes" aria-controls="angle-filters" aria-expanded="false">weitere Größen laden</button>
           </section>
         </div>
       </aside>
@@ -126,7 +145,7 @@
     <template id="contact-template">
       <aside class="contact-card">
         <h2>Nicht das richtige Produkt gefunden?</h2>
-        <p>Haben Sie das gewünschte Produkt nicht gefunden oder haben Sie Fragen? Wir beraten Sie gern.</p>
+        <p>Haben Sie das gewünschte Produkt nicht gefunden oder haben Sie Fragen?<br>Wir beraten Sie gern.</p>
         <a href="https://www.poeppelmann.com/de/teku/Kontakt.html">Jetzt anfragen</a>
       </aside>
     </template>

@@ -30,7 +30,7 @@ const ROUND_POT_SERIES = [
       }))
     }))
   },
-  {"code": "VCC", "label": "Rundtöpfe hoch 5°", "url": "https://www.poeppelmann.com/de/teku/produkte/vcc-rundtoepfe-und-container-hoch-5-", "image": "../accessories/assets/456002-vcc-taupe-pr.webp", "process": "Tiefgezogen", "angle": 5, "articles": [
+  {"code": "VCC", "label": "Rundtöpfe hoch 5°", "url": "https://www.poeppelmann.com/de/teku/produkte/vcc-rundtoepfe-und-container-hoch-5-", "image": "assets/456001-vcc-ton-pr.webp", "process": "Tiefgezogen", "angle": 5, "articles": [
     {"name": "VCC 9 VOL", "diameter": 8.5, "volume": 0.27, "variants": [{"color": "Baseline grau", "category": "Baseline", "image": "assets/530131-vcc-baseline-grau-pr.webp"}, {"color": "Circular taupe", "category": "Circular360", "image": "../accessories/assets/456002-vcc-taupe-pr.webp"}]},
     {"name": "VCC 10 VOL", "diameter": 9.5, "volume": 0.38, "variants": [{"color": "Circular taupe", "category": "Circular360", "image": "../accessories/assets/456002-vcc-taupe-pr.webp"}, {"color": "Baseline grau", "category": "Baseline", "image": "assets/530131-vcc-baseline-grau-pr.webp"}]},
     {"name": "VCC 12 VOL", "diameter": 11.0, "volume": 0.67, "variants": [{"color": "Circular taupe", "category": "Circular360", "image": "../accessories/assets/456002-vcc-taupe-pr.webp"}, {"color": "Baseline grau", "category": "Baseline", "image": "assets/530131-vcc-baseline-grau-pr.webp"}]},
