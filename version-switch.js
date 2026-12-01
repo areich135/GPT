@@ -10,6 +10,7 @@
   {base:'mhb/',label:'Hänger',code:'MHB / MHI / A',count:1},
   {base:'sh/',label:'Stockhalter',code:'SH',count:1},
   {base:'stg/',label:'Stützgitter',code:'STG',count:1},
+  {base:'kategorie-rundtoepfe/',label:'Kategorie Rundtöpfe',code:'Kategorie',count:1},
  ];
  const area=areas.find(a=>a.base&&location.pathname.startsWith(new URL(a.base,root).pathname))||areas[0];
  const versions=Array.from({length:area.count},(_,i)=>`v${i+1}`),latest=`v${area.count}`;

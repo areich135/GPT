@@ -1,7 +1,8 @@
-# TEKU Produktdetailseiten – Clickdummy
+# TEKU Produktseiten – Clickdummys
 
-Die Kopfzeile führt zu acht Produktbereichen.
+Die Kopfzeile führt zu acht Produktdetail-Entwürfen und zur Kategorie Rundtöpfe.
 
+- **Kategorie Rundtöpfe:** V1 nach Gretas Adobe-XD-Entwurf mit Serienkarten und kombinierbaren Artikelfiltern.
 - **Rundtöpfe / VCG:** V12 mit animiertem Stellflächenrechner im Modal; V1–V11 bleiben über den Versionsumschalter erreichbar.
 - **Anzuchtpaletten / BP:** V6 mit 20 Artikeln, eigenem Rechteckrechner und animiertem Ausrichtungswechsel; V1–V5 bleiben erreichbar. Plug-, Tray- und Zellmaße sind separat benannt.
 - **Trays / ST:** V1 mit 30 Transport- und Kulturtrays, eigenen Filtern, CC-Lagen-Werten und passenden Töpfen.
@@ -12,8 +13,9 @@ Die Kopfzeile führt zu acht Produktbereichen.
 - **Stockhalter / SH:** V1 mit SH 17 und SH 19, Verpackungsdaten und je sechs Rundtopfkacheln.
 - **Stützgitter / STG:** V1 mit 9 Artikeln, Durchmesser und Höhe, Verpackungsdaten und passenden Rundtöpfen.
 
-Alle aktuellen Entwürfe enthalten die rechten Listen für Muster, Angebote und Merkliste. Anfragen werden nur simuliert. Der VCG-Stellflächenrechner berechnet die Stückzahl für Viereck- und Dreieckverband mit dem hinterlegten Durchmesser des gewählten VCG-Artikels.
+Die aktuellen Produktdetail-Entwürfe enthalten die rechten Listen für Muster, Angebote und Merkliste. Anfragen werden nur simuliert. Der VCG-Stellflächenrechner berechnet die Stückzahl für Viereck- und Dreieckverband mit dem hinterlegten Durchmesser des gewählten VCG-Artikels.
 
+- [Kategorie Rundtöpfe V1 öffnen](https://areich135.github.io/GPT/kategorie-rundtoepfe/?version=v1)
 - [Rundtöpfe V12 öffnen](https://areich135.github.io/GPT/?version=v12)
 - [Anzuchtpaletten BP V6 öffnen](https://areich135.github.io/GPT/bp/?version=v6)
 - [Trays ST V1 öffnen](https://areich135.github.io/GPT/st/?version=v1)
@@ -29,6 +31,13 @@ Alle aktuellen Entwürfe enthalten die rechten Listen für Muster, Angebote und 
 - [Neue Serien: Quellen und Kompatibilitäten](accessories/SOURCE.md)
 
 ## Changelog
+
+### 01.12.2026 · Kategorie Rundtöpfe V1
+
+- Neuer GitHub-Pages-Reiter „Kategorie Rundtöpfe“. Gretas XD-Zeichenfläche liefert die Reihenfolge der Filter, das Kartenraster und die grüne Beratungskarte. „Rundtöpfe“ ist in der Kategorie-Navigation weiß gefüllt.
+- 19 Serien aus der Vorlage mit Filtern für Farbe, Nachhaltigkeitskategorie, Produktionsverfahren, Durchmesser, Volumen und Konizität. Der cm/inch-Schalter rechnet die Anzeige um. Farbtreffer zeigen das belegte Originalfoto der Variante, soweit verfügbar.
+- VCG öffnet den bestehenden V12-Entwurf. Weitere Serien und die übrigen Kategorien verlinken auf die TEKU-Website. [Quellen und Datenlücken](kategorie-rundtoepfe/SOURCE.md).
+- In Chromium bei 390, 768 und 1440 px geprüft. Filterkombinationen, Bildwechsel, Einheiten, Zurücksetzen, Tastaturbedienung, Nachladen und Versionsnavigation getestet.
 
 ### 30.11.2026 · Ampeln V2 mit Zubehörauswahl
 

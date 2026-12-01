@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TEKU · Kategorie Rundtöpfe · Entwurf V1</title>
+  <link rel="stylesheet" href="../version-switch.css?v=20261023">
+  <link rel="stylesheet" href="category.css?v=1">
+  <script src="../version-switch.js?v=20261201-category"></script>
+  <script defer src="../data.js"></script>
+  <script defer src="catalog.js?v=1"></script>
+  <script defer src="category.js?v=1"></script>
+</head>
+<body>
+  <header class="site-header">
+    <button class="menu-button" type="button" aria-label="Produktkategorien" aria-controls="header-menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h15M3 12h19M3 18h11"/></svg>
+    </button>
+    <a class="brand" href="https://www.poeppelmann.com/de/teku"><img src="../assets/pp-teku-logo-r.svg" alt="Pöppelmann TEKU"></a>
+    <nav id="header-menu" aria-label="Produktkategorien im Menü" hidden></nav>
+    <nav class="header-actions" aria-label="Service">
+      <a class="round-button language" href="https://www.poeppelmann.com/en/teku/Products/round-pots-and-containers.html" hreflang="en" aria-label="Englische Rundtopfseite">DE</a>
+      <button class="round-button" id="search-toggle" type="button" aria-label="Suche öffnen" aria-controls="header-search" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+      </button>
+      <a class="round-button" href="https://www.poeppelmann.com/de/teku/Kontakt.html" aria-label="Kontakt">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 3 4 5-3 3c2 3 3 4 6 6l3-3 5 4-2 3c-1 1-4 1-8-2-4-3-7-6-9-11-1-2 0-4 1-4Z"/></svg>
+      </a>
+    </nav>
+    <form class="header-search" id="header-search" role="search" hidden>
+      <label for="series-search">Rundtopfserie suchen</label>
+      <div>
+        <input id="series-search" type="search" placeholder="z. B. VCG">
+        <button type="submit">Suchen</button>
+      </div>
+    </form>
+  </header>
+
+  <main class="category-page" id="rundtoepfe">
+    <nav class="product-tabs" aria-label="TEKU Produktkategorien">
+      <a href="#rundtoepfe" aria-current="page">Rundtöpfe</a>
+      <a href="https://www.poeppelmann.com/de/teku/Produkte/Vierkanttoepfe.html">Vierkanttöpfe</a>
+      <a href="https://www.poeppelmann.com/de/teku/Produkte/Transport-Kulturtrays.html">Trays</a>
+      <a href="https://www.poeppelmann.com/de/teku/Produkte/Anzuchtpaletten.html">Anzuchtpaletten</a>
+      <a href="https://www.poeppelmann.com/de/teku/Produkte/Ampeln-Schalen-Dekorgefaesse.html">Ampeln, Schalen &amp; Dekorgefäße</a>
+      <a href="https://www.poeppelmann.com/de/teku/Produkte/Zubehoer.html">Zubehör</a>
+    </nav>
+
+    <section class="category-intro" aria-labelledby="category-title">
+      <h1 id="category-title"><span>Rundtöpfe</span> für die professionelle Pflanzenanzucht</h1>
+      <div class="category-copy">
+        <p>Rundtöpfe und Container von TEKU für die Pflanzenanzucht. Finden Sie die passende Serie nach Durchmesser, Volumen, Konizität oder Farbe.</p>
+        <p>Entdecken Sie Rundtöpfe aus den Nachhaltigkeitskategorien Circular360®, Baseline® und Recyclable®.</p>
+      </div>
+      <img class="intro-photo" src="assets/rundtoepfe-xd.webp" alt="" width="82" height="104">
+    </section>
+
+    <p id="result-count" class="result-count" role="status" aria-atomic="true"></p>
+    <div class="catalog-layout">
+      <aside class="facet-panel" aria-label="Rundtopf-Filter">
+        <div class="facet-actions">
+          <button class="facet-toggle" type="button" aria-label="Filter einklappen" aria-controls="facet-groups" aria-expanded="true">
+            <img src="../assets/filter-toggle.svg" alt="" width="16" height="16"><span>einklappen</span>
+          </button>
+          <button class="facet-reset" type="button">Filter zurücksetzen</button>
+        </div>
+
+        <div id="facet-groups">
+          <section class="facet facet-unit" aria-labelledby="unit-label">
+            <h2 id="unit-label"><img src="../assets/filter-unit.svg" alt="">Maßeinheit</h2>
+            <div class="unit-switch" role="group" aria-labelledby="unit-label">
+              <button type="button" data-unit="cm" aria-pressed="true">cm</button>
+              <button type="button" data-unit="inch" aria-pressed="false">inch</button>
+            </div>
+          </section>
+          <section class="facet" aria-labelledby="color-label">
+            <h2 id="color-label"><img src="../assets/filter-color-mono.svg" alt="">Farbe</h2>
+            <div class="color-grid" id="color-filters" role="group" aria-labelledby="color-label"></div>
+          </section>
+          <section class="facet" aria-labelledby="sustainability-label">
+            <h2 id="sustainability-label"><img src="../assets/filter-recycling.svg" alt=""><span>Nachhaltigkeits<wbr>kategorie</span></h2>
+            <div class="check-list" role="group" aria-labelledby="sustainability-label">
+              <div><label><input type="checkbox" name="category" value="Circular360">Circular360</label><button class="info-button" type="button" aria-label="Informationen zu Circular360" aria-expanded="false" aria-controls="info-circular">®</button><p class="facet-info" id="info-circular" hidden>Produkte aus Recyclingmaterial für den Wertstoffkreislauf.</p></div>
+              <div><label><input type="checkbox" name="category" value="Baseline">Baseline</label><button class="info-button" type="button" aria-label="Informationen zu Baseline" aria-expanded="false" aria-controls="info-baseline">®</button><p class="facet-info" id="info-baseline" hidden>Produkte mit einem hohen Anteil an Recyclingmaterial.</p></div>
+              <div><label><input type="checkbox" name="category" value="Recyclable">Recyclable</label><button class="info-button" type="button" aria-label="Informationen zu Recyclable" aria-expanded="false" aria-controls="info-recyclable">®</button><p class="facet-info" id="info-recyclable" hidden>Produkte, die auf Recyclingfähigkeit ausgelegt sind.</p></div>
+            </div>
+          </section>
+          <section class="facet" aria-labelledby="process-label">
+            <h2 id="process-label"><img src="../assets/filter-production.svg" alt="">Produktionsverfahren</h2>
+            <div class="check-list" id="process-filters" role="group" aria-labelledby="process-label"></div>
+          </section>
+          <section class="facet" aria-labelledby="diameter-label">
+            <h2 id="diameter-label"><img src="../assets/filter-diameter.svg" alt="">Durchmesser</h2>
+            <div class="pill-grid" id="diameter-filters" role="group" aria-labelledby="diameter-label"></div>
+            <button type="button" id="size-more" class="more-sizes" aria-controls="diameter-filters" aria-expanded="false">weitere Größen laden</button>
+          </section>
+          <section class="facet" aria-labelledby="volume-label">
+            <h2 id="volume-label"><img src="../assets/filter-volume.svg" alt="">Volumen</h2>
+            <div class="pill-grid volume-grid" id="volume-filters" role="group" aria-labelledby="volume-label"></div>
+          </section>
+          <section class="facet" aria-labelledby="angle-label">
+            <h2 id="angle-label"><img src="../assets/filter-conicity.svg" alt="">Konizität</h2>
+            <div class="pill-grid" id="angle-filters" role="group" aria-labelledby="angle-label"></div>
+          </section>
+        </div>
+      </aside>
+
+      <section class="results" aria-label="Passende Rundtopfserien">
+        <div class="result-grid" id="result-grid"></div>
+        <p class="empty-results" id="empty-results" hidden>Keine Rundtopfserie passt zu dieser Auswahl.</p>
+        <button class="more-results" id="result-more" type="button" aria-controls="result-grid" hidden>weitere Artikel laden</button>
+      </section>
+    </div>
+
+    <template id="product-template">
+      <a class="series-card">
+        <img class="series-photo" alt="" width="80" height="80">
+        <div>
+          <h2></h2>
+          <p class="series-description"></p>
+          <p class="series-diameter"></p>
+        </div>
+        <svg class="card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5"/></svg>
+      </a>
+    </template>
+    <template id="contact-template">
+      <aside class="contact-card">
+        <h2>Nicht das richtige Produkt gefunden?</h2>
+        <p>Haben Sie das gewünschte Produkt nicht gefunden oder haben Sie Fragen? Wir beraten Sie gern.</p>
+        <a href="https://www.poeppelmann.com/de/teku/Kontakt.html">Jetzt anfragen</a>
+      </aside>
+    </template>
+  </main>
+</body>
+</html>

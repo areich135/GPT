@@ -1,7 +1,7 @@
 # TEKU Website – verbindliche Übergabe für die Clickdummys
 
-**Dokumentrevision:** 20 · **Stand:** 30.11.2026
-**Ausgangsbasis dieser Änderung:** 1b39c03; aktuelle Änderungen siehe README-Changelog
+**Dokumentrevision:** 21 · **Stand:** 01.12.2026
+**Ausgangsbasis dieser Änderung:** a67f61b; aktuelle Änderungen siehe README-Changelog
 **Repository:** https://github.com/areich135/GPT · **Arbeitsbranch:** main
 
 Diese Übergabe soll einen neuen Chat arbeitsfähig machen, ohne den gesamten alten Verlauf zu laden. Sie beschreibt den freigegebenen Stand, die bewussten Unterschiede zwischen den Produktbereichen und die Grenzen des Dummys. Vor jeder Aufgabe den aktuellen Remote-Stand prüfen: Eine im ChatGPT-Projekt hochgeladene Kopie kann älter sein als die Datei im Repository.
@@ -10,7 +10,7 @@ Diese Übergabe soll einen neuen Chat arbeitsfähig machen, ohne den gesamten al
 
 ## 1. Ziel, Umfang und Arbeitsprinzip
 
-Die Clickdummys dienen der schnellen Abstimmung responsiver TEKU-Produktdetailseiten mit Grafik, Marketing und Vertrieb. Zielgruppe sind B2B-Kunden im Gartenbau. Neue Inhalte und Funktionen müssen in der bestehenden TEKU-Gestaltung umgesetzt werden.
+Die Clickdummys dienen der schnellen Abstimmung responsiver TEKU-Kategorie- und Produktdetailseiten mit Grafik, Marketing und Vertrieb. Zielgruppe sind B2B-Kunden im Gartenbau. Neue Inhalte und Funktionen müssen in der bestehenden TEKU-Gestaltung umgesetzt werden.
 
 Es handelt sich um statische HTML/CSS/JavaScript-Seiten ohne Build-System, Framework oder Anfrage-Backend. Für kleinere Aufgaben keine Neuimplementierung oder Migration beginnen. Der Produktivauftritt mit Magnolia und die PIM-Datenpflege in Contentserv sind ein anderer Umsetzungskontext; dieses Repo ist kein Zugriff auf deren Backend.
 
@@ -35,6 +35,7 @@ Keine erfundenen Produktdaten, Patenttexte, Siegel, Bilder, Verkaufsargumente od
 
 | Bereich | Aktueller Stand | Aktuelle Dateien | Öffentlicher Einstieg |
 |---|---|---|---|
+| Kategorie Rundtöpfe | V1 | kategorie-rundtoepfe/ | https://areich135.github.io/GPT/kategorie-rundtoepfe/?version=v1 |
 | Rundtöpfe, Serie VCG | V12 | Repository-Stamm | https://areich135.github.io/GPT/?version=v12 |
 | Anzuchtpaletten, Serie BP | V6 | bp/ | https://areich135.github.io/GPT/bp/?version=v6 |
 | Transport- und Kulturtrays, Serie ST | V1 | st/ | https://areich135.github.io/GPT/st/?version=v1 |
@@ -44,7 +45,7 @@ Keine erfundenen Produktdaten, Patenttexte, Siegel, Bilder, Verkaufsargumente od
 | Stockhalter, Serie SH | V1 | sh/ | https://areich135.github.io/GPT/sh/?version=v1 |
 | Stützgitter, Serie STG | V1 | stg/ | https://areich135.github.io/GPT/stg/?version=v1 |
 
-Der Umschalter hat acht getrennte Kategorien. SH und STG ergänzen seit 26.11.2026 die bisherigen sechs Bereiche. ST V1 ist ein eigener Datenbestand und eine eigene Seite. GP ist nicht umgesetzt. BP nicht als Tray-Sortiment umdeuten.
+Der Umschalter hat acht Produktdetail-Entwürfe und den eigenen Reiter „Kategorie Rundtöpfe“. Die Kategorie V1 zeigt 19 Serien nach Adobe XD und leitet für VCG zum bestehenden V12-Entwurf weiter. ST V1 ist ein eigener Datenbestand und eine eigene Seite. GP ist nicht umgesetzt. BP nicht als Tray-Sortiment umdeuten.
 
 Frühere Rundtopf-Stände V1–V11 liegen unter versions/v1/ bis versions/v11/. Frühere BP-Stände V1–V5 liegen unter bp/versions/. Die aktuellen Stände liegen gerade nicht unter versions/v12/ oder bp/versions/v6/. Die Zuordnung steuert version-switch.js.
 
@@ -432,6 +433,7 @@ Die neun STG-Artikel und 44 Zuordnungen bilden den Stand der deutschen Produktse
 | MAO/MUK/Hänger/SH/STG | accessories/app.js, catalog.js, styles.css, SOURCE.md; data.js im jeweiligen Bereich | Gemeinsame Listen/Anfrage, product-details.js, version-switch.js |
 | MAO V2 Zubehörauswahl | mao/cross-selling.js, mao/cross-selling.css | Opt-in am MAO-V2-Body; Mehrfachübernahme über v3.js |
 | November-Gestaltung, Icons, Neuheiten und Bildadapter | design-review.js, design-review.css; assets/filter-unit.svg | Zuletzt in allen drei aktuellen HTML-Dateien geladen; Archive unverändert |
+| Kategorie Rundtöpfe V1 | kategorie-rundtoepfe/index.html, category.css, category.js, catalog.js | Serienfolge und Filter nach XD, Quellen in SOURCE.md; VCG V12 als lokales Ziel |
 | Bereiche/Versionsauswahl | version-switch.js; index.html, bp/index.html, st/index.html | Aktuell + Archive |
 | cm/inch-Anzeige | measurements.js (VCG), rectangular-measurements.js (BP/ST), measurements.css | Aktuelle Seiten; Quelldaten/Filterwerte und Archive erhalten |
 | VCG-Daten/Filter/Grundfunktionen | data.js, app.js | Aktuelle Ergänzungen können Renderer ersetzen |
