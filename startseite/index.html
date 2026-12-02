@@ -3,21 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TEKU · Startseite · Entwurf V1</title>
+  <title>TEKU · Startseite · Entwurf V2</title>
   <link rel="stylesheet" href="../version-switch.css?v=20261023">
   <link rel="stylesheet" href="../kategorie-rundtoepfe/category.css?v=20261201-start">
   <link rel="stylesheet" href="home.css?v=1">
-  <script src="../version-switch.js?v=20261201-start"></script>
+  <link rel="stylesheet" href="home-v2.css?v=20261202">
+  <script src="../version-switch.js?v=20261202-v13"></script>
   <script defer src="../data.js"></script>
   <script defer src="../kategorie-rundtoepfe/catalog.js?v=20261201-xd"></script>
-  <script defer src="home.js?v=1"></script>
+  <script defer src="home-v2.js?v=20261202"></script>
 </head>
 <body>
   <header class="site-header">
     <button class="menu-button" id="home-menu-button" type="button" aria-label="Produktkategorien" aria-controls="header-menu" aria-expanded="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h15M3 12h19M3 18h11"/></svg>
     </button>
-    <a class="brand" href="./?version=v1"><img src="../assets/pp-teku-logo-r.svg" alt="Pöppelmann TEKU"></a>
+    <a class="brand" href="./?version=v2"><img src="../assets/pp-teku-logo-r.svg" alt="Pöppelmann TEKU"></a>
     <nav id="header-menu" aria-label="Produktkategorien im Menü" hidden></nav>
     <nav class="header-actions" aria-label="Service">
       <a class="round-button language" href="https://www.poeppelmann.com/en/teku/" hreflang="en" aria-label="TEKU in englischer Sprache">DE</a>
@@ -50,7 +51,7 @@
       </div>
       <div id="category-panel" role="tabpanel" aria-labelledby="category-tab">
         <nav class="home-category-grid" aria-label="Produktkategorien">
-          <a class="home-category-link" href="../kategorie-rundtoepfe/?version=v1">
+          <a class="home-category-link" href="../kategorie-rundtoepfe/?version=v2">
             <img src="assets/rundtoepfe.webp" width="184" height="155" alt=""><span>Rundtöpfe</span>
           </a>
           <a class="home-category-link" href="https://www.poeppelmann.com/de/teku/Produkte/Vierkanttoepfe.html">
@@ -74,10 +75,12 @@
       <div id="series-panel" role="tabpanel" aria-labelledby="series-tab" hidden>
         <form class="series-form" role="search" aria-label="Seriensuche">
           <div class="series-picker">
-            <button type="button" id="series-combobox" class="series-combobox" role="combobox"
-                    aria-label="Serie auswählen" aria-haspopup="listbox" aria-expanded="false" aria-controls="series-options">
-              <span id="series-value">Bitte wählen</span><span class="series-chevron" aria-hidden="true"></span>
-            </button>
+            <div class="series-combobox">
+              <input id="series-combobox" type="search" role="combobox" autocomplete="off"
+                aria-label="Produktkategorie oder Serie suchen" aria-autocomplete="list" aria-haspopup="listbox"
+                aria-expanded="false" aria-controls="series-options" placeholder="Kategorie oder Serie suchen …">
+              <button type="button" class="series-chevron" id="series-toggle" aria-label="Produktserien anzeigen" aria-expanded="false" aria-controls="series-options"></button>
+            </div>
             <div class="series-options" id="series-options" role="listbox" aria-label="Produktserien" hidden></div>
           </div>
           <button type="submit" class="series-submit" disabled>Suchen</button>

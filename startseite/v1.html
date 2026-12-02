@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TEKU · Startseite · Entwurf V1</title>
+  <link rel="stylesheet" href="../version-switch.css?v=20261023">
+  <link rel="stylesheet" href="../kategorie-rundtoepfe/category.css?v=20261201-start">
+  <link rel="stylesheet" href="home.css?v=1">
+  <script src="../version-switch.js?v=20261201-start"></script>
+  <script defer src="../data.js"></script>
+  <script defer src="../kategorie-rundtoepfe/catalog.js?v=20261201-xd"></script>
+  <script defer src="home.js?v=1"></script>
+</head>
+<body>
+  <header class="site-header">
+    <button class="menu-button" id="home-menu-button" type="button" aria-label="Produktkategorien" aria-controls="header-menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h15M3 12h19M3 18h11"/></svg>
+    </button>
+    <a class="brand" href="./?version=v1"><img src="../assets/pp-teku-logo-r.svg" alt="Pöppelmann TEKU"></a>
+    <nav id="header-menu" aria-label="Produktkategorien im Menü" hidden></nav>
+    <nav class="header-actions" aria-label="Service">
+      <a class="round-button language" href="https://www.poeppelmann.com/en/teku/" hreflang="en" aria-label="TEKU in englischer Sprache">DE</a>
+      <button class="round-button" id="open-series-search" type="button" aria-label="Seriensuche öffnen" aria-controls="series-panel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+      </button>
+      <a class="round-button" href="https://www.poeppelmann.com/de/teku/Kontakt.html" aria-label="Kontakt">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 3 4 5-3 3c2 3 3 4 6 6l3-3 5 4-2 3c-1 1-4 1-8-2-4-3-7-6-9-11-1-2 0-4 1-4Z"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="home-hero" aria-labelledby="home-title">
+      <img class="home-hero-photo" src="assets/innovation-performance.webp"
+        srcset="assets/innovation-performance-small.webp 840w, assets/innovation-performance.webp 1680w"
+        sizes="(max-width: 700px) 840px, 100vw" width="1680" height="700" alt="" fetchpriority="high">
+      <div class="home-hero-copy">
+        <h1 id="home-title"><strong>Jetzt.</strong><span>Innovation Performance.</span></h1>
+        <p>Neue Produkte für beste Automation, mehr Leistung und optimales Pflanzenwachstum.</p>
+        <a class="catalog-download" href="https://static.poeppelmann.com/assets/712404/teku-katalog-de-2026.pdf">Katalog herunterladen</a>
+      </div>
+      <img class="taspo-partner" src="assets/taspo-partner.webp" width="170" height="98" alt="TASPO Awards 2026 Partner">
+    </section>
+
+    <section class="home-discovery home-shell" aria-label="TEKU Produkte finden">
+      <div class="discovery-tabs" role="tablist" aria-label="Produkteinstieg">
+        <button id="category-tab" type="button" role="tab" aria-selected="true" aria-controls="category-panel">Was suchen Sie?</button>
+        <button id="series-tab" type="button" role="tab" aria-selected="false" aria-controls="series-panel" tabindex="-1">Seriensuche</button>
+      </div>
+      <div id="category-panel" role="tabpanel" aria-labelledby="category-tab">
+        <nav class="home-category-grid" aria-label="Produktkategorien">
+          <a class="home-category-link" href="../kategorie-rundtoepfe/?version=v1">
+            <img src="assets/rundtoepfe.webp" width="184" height="155" alt=""><span>Rundtöpfe</span>
+          </a>
+          <a class="home-category-link" href="https://www.poeppelmann.com/de/teku/Produkte/Vierkanttoepfe.html">
+            <img src="assets/vierkanttoepfe.webp" width="184" height="155" alt=""><span>Vierkanttöpfe</span>
+          </a>
+          <a class="home-category-link" href="https://www.poeppelmann.com/de/teku/Produkte/Transport-Kulturtrays.html">
+            <img src="assets/trays.webp" width="184" height="155" alt=""><span>Trays</span>
+          </a>
+          <a class="home-category-link" href="https://www.poeppelmann.com/de/teku/Produkte/Anzuchtpaletten.html">
+            <img src="assets/anzuchtpaletten.webp" width="184" height="155" alt=""><span>Anzuchtpaletten</span>
+          </a>
+          <a class="home-category-link" href="https://www.poeppelmann.com/de/teku/Produkte/Ampeln-Schalen-Dekorgefaesse.html">
+            <img src="assets/ampeln.webp" width="184" height="155" alt=""><span>Ampeln, Schalen &amp; Dekorgefäße</span>
+          </a>
+          <a class="home-category-link" href="https://www.poeppelmann.com/de/teku/Produkte/Zubehoer.html">
+            <img src="assets/zubehoer.webp" width="184" height="155" alt=""><span>Zubehör</span>
+          </a>
+        </nav>
+      </div>
+
+      <div id="series-panel" role="tabpanel" aria-labelledby="series-tab" hidden>
+        <form class="series-form" role="search" aria-label="Seriensuche">
+          <div class="series-picker">
+            <button type="button" id="series-combobox" class="series-combobox" role="combobox"
+                    aria-label="Serie auswählen" aria-haspopup="listbox" aria-expanded="false" aria-controls="series-options">
+              <span id="series-value">Bitte wählen</span><span class="series-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="series-options" id="series-options" role="listbox" aria-label="Produktserien" hidden></div>
+          </div>
+          <button type="submit" class="series-submit" disabled>Suchen</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="home-intro home-shell" aria-labelledby="home-intro-title">
+      <h2 id="home-intro-title"><span>Ressourcenschonende<br> Produkte</span> für den<br> professionellen Gartenbau.</h2>
+      <p>Unser Produktprogramm ermöglicht mehr echte Kreislaufwirtschaft. Entdecken Sie, wie Baseline die Kreislaufwirtschaft ankurbelt und Circular360 den Materialkreislauf vollständig schließt. Beide Kategorien sind wie Recyclable zu 100&nbsp;% recyclingfähig und das Material kann so im Kreislauf gehalten werden.</p>
+    </section>
+  </main>
+</body>
+</html>

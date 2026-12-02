@@ -1,9 +1,10 @@
 # TEKU Produktseiten – Clickdummys
 
-Die Kopfzeile führt zu acht Produktdetail-Entwürfen und zur Kategorie Rundtöpfe.
+Die Kopfzeile führt zur Startseite, zu acht Produktdetail-Entwürfen und zur Kategorie Rundtöpfe.
 
-- **Kategorie Rundtöpfe:** V1 nach Gretas Adobe-XD-Entwurf mit Serienkarten und kombinierbaren Artikelfiltern.
-- **Rundtöpfe / VCG:** V12 mit animiertem Stellflächenrechner im Modal; V1–V11 bleiben über den Versionsumschalter erreichbar.
+- **Startseite:** V2 mit durchsuchbarem Kategorien-/Serien-Dropdown.
+- **Kategorie Rundtöpfe:** V2 mit mitlaufenden Ergebnissen und direkten Muster-/Angebotsbuttons in den Serienkarten. V1 bleibt erreichbar.
+- **Rundtöpfe / VCG:** V13 mit SKU-begrenztem Sticky-Filter, großer Merkliste und live ergänzter Anfrage; V1–V12 bleiben über den Versionsumschalter erreichbar.
 - **Anzuchtpaletten / BP:** V6 mit 20 Artikeln, eigenem Rechteckrechner und animiertem Ausrichtungswechsel; V1–V5 bleiben erreichbar. Plug-, Tray- und Zellmaße sind separat benannt.
 - **Trays / ST:** V1 mit 30 Transport- und Kulturtrays, eigenen Filtern, CC-Lagen-Werten und passenden Töpfen.
 
@@ -15,9 +16,9 @@ Die Kopfzeile führt zu acht Produktdetail-Entwürfen und zur Kategorie Rundtöp
 
 Die aktuellen Produktdetail-Entwürfe enthalten die rechten Listen für Muster, Angebote und Merkliste. Anfragen werden nur simuliert. Der VCG-Stellflächenrechner berechnet die Stückzahl für Viereck- und Dreieckverband mit dem hinterlegten Durchmesser des gewählten VCG-Artikels.
 
-- [Startseite V1 öffnen](https://areich135.github.io/GPT/startseite/?version=v1)
-- [Kategorie Rundtöpfe V1 öffnen](https://areich135.github.io/GPT/kategorie-rundtoepfe/?version=v1)
-- [Rundtöpfe V12 öffnen](https://areich135.github.io/GPT/?version=v12)
+- [Startseite V2 öffnen](https://areich135.github.io/GPT/startseite/?version=v2)
+- [Kategorie Rundtöpfe V2 öffnen](https://areich135.github.io/GPT/kategorie-rundtoepfe/?version=v2)
+- [Rundtöpfe V13 öffnen](https://areich135.github.io/GPT/?version=v13)
 - [Anzuchtpaletten BP V6 öffnen](https://areich135.github.io/GPT/bp/?version=v6)
 - [Trays ST V1 öffnen](https://areich135.github.io/GPT/st/?version=v1)
 - [ST-Quellen und Datenzuordnung](st/SOURCE.md)
@@ -32,6 +33,16 @@ Die aktuellen Produktdetail-Entwürfe enthalten die rechten Listen für Muster, 
 - [Neue Serien: Quellen und Kompatibilitäten](accessories/SOURCE.md)
 
 ## Changelog
+
+### 02.12.2026 · Journey: Startseite V2, Kategorie V2 und VCG V13
+
+- Seriensuche: alle sechs Hauptkategorien, vorhandene Rundtopfserien und die weiteren Dummy-Produktbereiche ergänzt. Direkt im Feld nach Kategorie oder Serie suchen; „M-A-K“ findet MAK. Leere Treffer, Tastaturwahl und getrennte Auswahl-/Suchaktion unterstützt.
+- Kategorie V2: kurze Trefferlisten laufen bis zum Filterende mit; lange Raster dürfen den Filter überragen. Jede Serienkarte erhält nebeneinander magentafarbene Muster-/Angebotsbuttons mit einer Inline-Demoanfrage und Auswahl eines vorhandenen Artikels/Farbtons.
+- VCG V13: linker Filter ausgeklappt und kompakt auf Desktop/Tablet bis zum letzten SKU sticky, mit internem Scrollen bei langen Filtern. Mobil bleibt der aufgeklappte Filter oberhalb der Artikel; die kompakte Leiste läuft innerhalb der SKU-Liste mit.
+- „Merkliste aufrufen“ öffnet eine große Ansicht am Formularplatz, mit Produktbildern, Farbnamen, eindeutigen Muster-/Angebotsaktionen, X und Abbrechen. V13 merkt die Artikel-/Farbschlüssel lokal im Browser, ohne JSON-Download.
+- Geöffnete Anfragen übernehmen neue Artikel und Anfragearten automatisch. Mengen und Kontakt-/Adressentwürfe bleiben erhalten; Anfrageart und Mengen werden je Artikel geführt. Nach dem Dummy-Abschluss werden nur die abgeschlossenen Muster-/Angebotsvormerkungen freigegeben; Merklistenartikel bleiben erneut anfragbar.
+- Startseite V1, Kategorie V1 und VCG V12 als unveränderte HTML-Einstiege erhalten; neue Funktionen liegen in eigenen V2-/V13-Dateien. Der Versionswechsel erhält Queryparameter und Artikelanker.
+- Browserprüfung: Journey bis zum kombinierten Abschluss und erneuter Anfrage, Artikelergänzung in Schritt 2, Mengenvalidierung, Merkliste nach Reload, SKU-/Filter-Scrollgrenzen sowie Archivrouting. Responsive Renderprüfung bei 390/768/1440 px in Iframes; keine horizontalen Überläufe oder defekten Bilder in den geprüften Ansichten. Syntax und Diff geprüft. Details: [Journey V2/V13](docs/journey-v2-v13.md).
 
 ### 01.12.2026 · PDP-Fluchten, Proportionen und Downloadtitel korrigiert
 

@@ -1,7 +1,7 @@
 # TEKU Website – verbindliche Übergabe für die Clickdummys
 
-**Dokumentrevision:** 25 · **Stand:** 01.12.2026
-**Ausgangsbasis dieser Änderung:** af9bc05; aktuelle Änderungen siehe README-Changelog
+**Dokumentrevision:** 26 · **Stand:** 02.12.2026
+**Ausgangsbasis dieser Änderung:** e5e865b; aktuelle Änderungen siehe README-Changelog
 **Repository:** https://github.com/areich135/GPT · **Arbeitsbranch:** main
 
 Diese Übergabe soll einen neuen Chat arbeitsfähig machen, ohne den gesamten alten Verlauf zu laden. Sie beschreibt den freigegebenen Stand, die bewussten Unterschiede zwischen den Produktbereichen und die Grenzen des Dummys. Vor jeder Aufgabe den aktuellen Remote-Stand prüfen: Eine im ChatGPT-Projekt hochgeladene Kopie kann älter sein als die Datei im Repository.
@@ -35,9 +35,9 @@ Keine erfundenen Produktdaten, Patenttexte, Siegel, Bilder, Verkaufsargumente od
 
 | Bereich | Aktueller Stand | Aktuelle Dateien | Öffentlicher Einstieg |
 |---|---|---|---|
-| Startseite | V1 | startseite/ | https://areich135.github.io/GPT/startseite/?version=v1 |
-| Kategorie Rundtöpfe | V1 | kategorie-rundtoepfe/ | https://areich135.github.io/GPT/kategorie-rundtoepfe/?version=v1 |
-| Rundtöpfe, Serie VCG | V12 | Repository-Stamm | https://areich135.github.io/GPT/?version=v12 |
+| Startseite | V2 | startseite/ | https://areich135.github.io/GPT/startseite/?version=v2 |
+| Kategorie Rundtöpfe | V2 | kategorie-rundtoepfe/ | https://areich135.github.io/GPT/kategorie-rundtoepfe/?version=v2 |
+| Rundtöpfe, Serie VCG | V13 | Repository-Stamm | https://areich135.github.io/GPT/?version=v13 |
 | Anzuchtpaletten, Serie BP | V6 | bp/ | https://areich135.github.io/GPT/bp/?version=v6 |
 | Transport- und Kulturtrays, Serie ST | V1 | st/ | https://areich135.github.io/GPT/st/?version=v1 |
 | Ampeln, Serie MAO | V2 | mao/ | https://areich135.github.io/GPT/mao/?version=v2 |
@@ -46,9 +46,9 @@ Keine erfundenen Produktdaten, Patenttexte, Siegel, Bilder, Verkaufsargumente od
 | Stockhalter, Serie SH | V1 | sh/ | https://areich135.github.io/GPT/sh/?version=v1 |
 | Stützgitter, Serie STG | V1 | stg/ | https://areich135.github.io/GPT/stg/?version=v1 |
 
-Der Umschalter hat acht Produktdetail-Entwürfe, „Startseite“ und „Kategorie Rundtöpfe“. Die Startseite bietet sechs Kategorie-Kacheln und die Seriensuche mit VCG, VCH / VCK, VCL, MAK und MAO. Die drei Rundtopfserien öffnen die Kategorie mit einem abwählbaren Serienfilter (`?serie=…`). Die Rundtöpfe-Kachel öffnet die vollständige Kategorie. Die übrigen Kategorie-Kacheln verlinken auf die TEKU-Website. Die Kategorie V1 zeigt 19 Serien nach Gretas 100-%-Screenshots. Sie öffnet VCG V12 im Variantenbereich mit der gewählten Filterkombination und Maßeinheit. Dort erscheinen nur passende Artikel. Die grünen Punkte zeigen die übernommenen Filtergruppen. Der direkte VCG-Aufruf verwendet weiterhin seine bisherigen Standardfilter. ST V1 ist ein eigener Datenbestand und eine eigene Seite. GP ist nicht umgesetzt. BP nicht als Tray-Sortiment umdeuten.
+Der Umschalter hat acht Produktdetail-Entwürfe, „Startseite“ und „Kategorie Rundtöpfe“. Startseite V2 bietet die sechs bisherigen Kategorie-Kacheln und ein durchsuchbares Serien-/Kategorien-Dropdown. Es enthält alle 19 vorhandenen Rundtopfserien sowie die weiteren vorhandenen Dummy-Bereiche und die sechs Hauptkategorien. Gruppen-/Serienbezeichnungen sind durchsuchbar; Leerzeichen und Bindestriche werden ignoriert. Rundtopfserien öffnen Kategorie V2 mit abwählbarem Serienfilter; VCG führt von dort nach V13 und übernimmt weiterhin alle gewählten Filter und die Maßeinheit. V2-Kacheln bieten zusätzlich eine Inline-Demoanfrage für einen vorhandenen Artikel und seine Farbe. Weitere Einzelserien verlinken auf die hinterlegten Originalziele. ST V1 bleibt ein eigener Datenbestand; GP ist nicht umgesetzt.
 
-Frühere Rundtopf-Stände V1–V11 liegen unter versions/v1/ bis versions/v11/. Frühere BP-Stände V1–V5 liegen unter bp/versions/. Die aktuellen Stände liegen gerade nicht unter versions/v12/ oder bp/versions/v6/. Die Zuordnung steuert version-switch.js.
+Archivierung: Startseite V1 unter `startseite/v1.html`, Kategorie V1 unter `kategorie-rundtoepfe/v1.html`, VCG V12 unter `v12.html`. Diese HTML-Dateien sind bytegleich zum bisherigen Einstieg und verwenden die unveränderten bisherigen Runtime-Dateien. V2/V13 laden eigene neue Skripte und CSS-Ergänzungen. Rundtöpfe V1–V11 bleiben unter `versions/v1/` bis `versions/v11/`, BP V1–V5 unter `bp/versions/`. Die aktuellen Einstiege liegen im jeweiligen Bereichsstamm. `version-switch.js` ordnet die Versionen zu und erhält Queryparameter/Artikelanker beim Wechsel.
 
 MAO V1 liegt unter `mao/v1.html` auf derselben Verzeichnisebene wie V2, damit die relativen Daten-, Asset- und Skriptpfade erhalten bleiben. Bisherige Links wie `mao/?version=v1#article-3` werden einschließlich Artikelanker auf die V1 umgeleitet.
 
@@ -63,7 +63,7 @@ MAO V1 liegt unter `mao/v1.html` auf derselben Verzeichnisebene wie V2, damit di
 
 ## 3. Unbedingt erhalten: Entscheidungen und bewusste Unterschiede
 
-| Thema | Rundtöpfe V12 | Anzuchtpaletten BP V6 |
+| Thema | Rundtöpfe V13 | Anzuchtpaletten BP V6 |
 |---|---|---|
 | Erste Werte in der Artikelzeile | Durchmesser, Höhe, Volumen | Länge, Breite, Höhe der Anzuchtpalette mit Maßskizze |
 | Erster Aufklappbereich | „Technische Daten“ | „Technische Daten“ |
@@ -108,7 +108,7 @@ Desktop bei eingeklapptem Filter:
 - Angebote, Muster, Merkliste und Kontakt stehen zusätzlich rechts daneben.
 - Bei geschlossener Anfrage beginnt die erste Artikelzeile auf derselben Ebene wie Filter und rechte Kacheln. Die offene V12-Anfrage steht als erster Bereich der SKU-Spalte; sämtliche Produktzeilen folgen darunter. Kein einzelner angefragter SKU bleibt über dem Formular stehen.
 
-Der linke Filter bleibt in beiden Zuständen oben am Anfang der SKU-Liste im normalen Dokumentfluss. Er läuft beim Scrollen mit dem Dokument aus dem Sichtfeld; kein Sticky, keine Begrenzung auf die SKU-Höhe und kein eigener Scrollbereich. `filter-sticky-host` bleibt als Raster-Wrapper bestehen; sein Name ist historisch.
+VCG V13: Der linke Filter ist ab 701 px in beiden Zuständen mit 20 px Abstand sticky. `filter-sticky-host` nutzt die bereits gemessene `--sku-list-height` der rechten Spalten und begrenzt den Filter auf den letzten SKU. Lange Filter scrollen intern. Unter 701 px ist nur die kompakte linke Leiste sticky (12 px Abstand); der ausgeklappte Filter steht wegen des einspaltigen Rasters weiterhin oberhalb der Artikel. Die übrigen PDPs und VCG V12 behalten ihren statischen linken Filter.
 
 Die rechten Spalten sind unverändert durch `selection-sidebar-host` und `selection-rail-host` auf die tatsächlich sichtbare SKU-Liste begrenzt. Oberkante bündig mit dem Anfang der SKU-Spalte, beim Scrollen sticky mit 20 px Abstand; Unterkante höchstens am unteren Rand der letzten `.product-row`, einschließlich geöffneter Details und einer dort folgenden Anfrage. `catalog-update.js` berücksichtigt den sichtbaren Formularunterrand zusätzlich, wenn die Anfrage nach dem letzten SKU steht. Nachfolgende Katalogabstände, Sammelbuttons, Listen unterhalb der Produkte und Empfehlungen gehören nicht zur Sticky-Grenze. Ein `ResizeObserver` aktualisiert `--sku-list-height` bei Filter-, Detail- oder Breitenänderungen. Auf Desktop kein Scroll-Handler für die Positionierung. Volle Listen bleiben bei Bedarf intern scrollbar. **Ausnahme seit 20.11.2026:** Ist die sichtbare SKU-Liste kürzer als die rechte Kartenleiste (begrenzt auf die Viewporthöhe), setzt `catalog-update.js` die Klasse `short-sku-list`. Dann folgen die rechten Karten dem normalen Dokumentfluss, dürfen unter den letzten SKU reichen und haben keinen inneren Scrollbalken. Gilt dynamisch auch nach Filteränderungen, insbesondere für die zwei MUK-Artikel. Längere Listen behalten ihre bisherigen Sticky-Grenzen. Ein gemeinsamer ResizeObserver beobachtet Ergebnisse, Sidebar und Kartenstapel.
 
@@ -116,7 +116,7 @@ Der untere Empfehlungsblock der Rundtöpfe und seine Überschrift fluchten mit d
 
 Bei geöffnetem Filter nimmt der breite Filter links mehr Platz ein. Die volle rechte Kachelspalte verschwindet; die Varianten dürfen den freigegebenen Platz nutzen. Das starre Übertragen einzelner Desktop-Pixelwerte auf alle Breiten vermeiden.
 
-Auch bei 700 px und schmaler bleiben beide Filterzustände im Dokumentfluss. Die horizontale mobile Schnellzugriffsleiste wird zwischen erstem und letztem SKU begrenzt und außerhalb dieses Bereichs ausgeblendet. Volle Listen dürfen weiterhin unter die Produktansicht rücken.
+Bei 700 px und schmaler bleibt der aufgeklappte Filter im Dokumentfluss; VCG V13 hält die kompakte Leiste innerhalb der SKU-Liste sticky, die übrigen PDPs bleiben in beiden Zuständen statisch. Die horizontale mobile Schnellzugriffsleiste wird zwischen erstem und letztem SKU begrenzt und außerhalb dieses Bereichs ausgeblendet. Volle Listen dürfen weiterhin unter die Produktansicht rücken.
 
 catalog-xd.css regelt unter anderem Breakpoints bei 1350, 1100 und 700 px. Bei schmaleren Breiten können die vollständigen Listen unter die Produktansicht rücken. Das ist bestehendes responsives Verhalten und kein Grund, eine volle Desktop-Seitenleiste auf Mobilgeräten zu erzwingen.
 
@@ -162,13 +162,13 @@ BP startet ohne diese VCG-Volumenvorauswahl. Ergebniszahl „x von 20 Artikeln�
 
 ### 5.3 Angebote, Muster und Merkliste
 
-Die drei Listen werden zentral über v3.js verwaltet. Ein Eintrag bezieht sich auf Artikel plus konkrete Farbvariante, nicht nur auf den Artikelnamen. Derselbe Artikel darf deshalb mit unterschiedlichen Farben vorkommen; identische Einträge nicht duplizieren.
+Die drei Listen werden in VCG V13 über `v13-selection.js`, in den übrigen PDPs und VCG V12 weiterhin über `v3.js` verwaltet. Ein Eintrag bezieht sich auf Artikel plus konkrete Farbvariante, nicht nur auf den Artikelnamen. Derselbe Artikel darf deshalb mit unterschiedlichen Farben vorkommen; identische Einträge nicht duplizieren.
 
 Zu erhalten sind: Hinzufügen, Entfernen, Übernahme aus der Merkliste in Muster/Angebote, jeweilige Zähler und die bisherige Anfragezusammenfassung. VCG-Variantenherzen müssen genau die angeklickte Farbvariante speichern. Ein anderes Variantenherz darf nicht die aktuell im Hero ausgewählte Farbe übernehmen.
 
 Die schmale Leiste zeigt Angebote, Muster, Merkliste, Kontakt und vorhandene Artikelzähler. Sie ist ein Zugang zu denselben Kacheln. Desktop: eigene 44-px-Spalte rechts neben den Varianten, gleicher --xd-gap wie links; oberer Rand bündig mit dem Anfang der SKU-Spalte; bis zum letzten SKU sticky bei 20 px. Nie in den Hero oder unter den letzten SKU wandern. Mobil unten rechts, am letzten SKU nach oben begrenzt und außerhalb des SKU-Bereichs verborgen.
 
-### 5.4 Gemeinsames Inline-Anfrageformular: VCG V12, BP V6 und ST V1
+### 5.4 Basis-Inline-Anfrageformular: VCG V12 (Archiv), BP V6 und ST V1
 
 `request-form.css` bleibt die KAPSTO-orientierte Stilbasis: weiße Karte, runde Felder, marine Texte, magentafarbener Fortschritt und CTA. Die drei aktuellen Seiten laden `inline-request.js/css`; BP lädt das bisherige `request-form.js` nicht mehr. Historische Seiten behalten ihre eigenen Modalformulare.
 
@@ -188,7 +188,17 @@ X/Abbrechen verbergen die Karte mit erhaltenem Schritt und Eingaben. Außenklick
 
 Gibt `showRequest` ein Element mit `data-inline-request="true"` zurück, überspringt `v3.js` seine alte Modal-Nachbearbeitung. Archivformulare behalten den bisherigen Vertrag `.request-summary` und `select[name="color"]`. Listen und Entwurf gelten bis Reload; kein Browser-Storage, bereichsübergreifender Warenkorb oder Backend zugesagt. „Merkliste speichern“ bleibt der bisherige Export.
 
-## 6. Rundtöpfe V12: genaue fachliche Vorgaben
+### 5.5 VCG V13: Merkliste und laufende Anfrage
+
+V13 lädt `v13-selection.js` und `v13-request.js` anstelle der gemeinsamen Basisdateien, zuletzt `v13-journey.js/css`. Die neue Merkliste öffnet sich über „Merkliste aufrufen“ bzw. das Header-Herz als große Karte am selben Platz wie die Anfrage. Beide Ansichten schließen einander, bleiben außerhalb des austauschbaren Ergebnis-DOM und bieten X/Abbrechen. Die große Merkliste zeigt Originalbild, Artikel, gespeicherte Farbe, Entfernen und beschriftete Muster-/Angebotsbuttons mit Status; kein Export.
+
+Nur Merklisten-Schlüssel werden unter `teku-vcg-v13-favorites` in `localStorage` gespeichert. Nach Reload werden Artikel und Farben aus den vorhandenen Daten validiert rekonstruiert. Keine Kontakt-/Adressdaten im Browser-Storage, kein Backend und keine bereichsübergreifende Merkliste. Bei deaktiviertem Storage funktioniert die Sitzungsliste weiter.
+
+`TEKUSelectionLists` bietet zusätzlich `entries(type)` und `complete(items)` und meldet Änderungen als `teku:selection-change` mit Typ, Aktion und Variantensnapshots. Solange die Anfrage sichtbar ist, ergänzen Muster-/Angebotsaktionen die Anfrage sofort; neue Anfragearten werden ausgewählt. Schritt 2 wechselt bei Auswahländerung ohne Scrollsprung nach Schritt 1, damit die Mengen editierbar sind. Vorhandene Mengen, Kontakte und Adressen bleiben erhalten. Jeder Artikel führt seine eigenen Anfragearten; ein neuer Musterartikel macht die bisherigen Angebotsartikel nicht automatisch zu Mustern. Die globalen Anfrageart-Schalter wirken bei ausdrücklicher Bedienung auf alle enthaltenen Artikel; Zeilen-Schalter erlauben getrennte Auswahl.
+
+Der Checkout ergänzt bestehende Entwürfe statt sie durch eine einzelne Liste zu ersetzen. Der Dummy-Abschluss zeigt die tatsächlich gewählten Arten/Mengen und entfernt anschließend nur die abgeschlossenen Schlüssel aus Muster-/Angebotslisten. Die Merkliste bleibt bestehen; Buttons/Zähler und erneute Anfrage sind sofort wieder nutzbar. Änderungen an dieser V13-Funktion nicht in `v3.js` oder `inline-request.js` rückportieren. Details und ausgeführte Prüfungen: `docs/journey-v2-v13.md`.
+
+## 6. Rundtöpfe V13: fachliche Basis aus V12
 
 ### 6.1 Daten und Artikelzeile
 
@@ -459,16 +469,17 @@ Gestaltung, Kategorie-Fotos und TASPO-Partnerlogo stammen aus den vier geliefert
 | MAO/MUK/Hänger/SH/STG | accessories/app.js, catalog.js, styles.css, SOURCE.md; data.js im jeweiligen Bereich | Gemeinsame Listen/Anfrage, product-details.js, version-switch.js |
 | MAO V2 Zubehörauswahl | mao/cross-selling.js, mao/cross-selling.css | Opt-in am MAO-V2-Body; Mehrfachübernahme über v3.js |
 | November-Gestaltung, Icons, Neuheiten und Bildadapter | design-review.js, design-review.css; assets/filter-unit.svg | Zuletzt in allen drei aktuellen HTML-Dateien geladen; Archive unverändert |
-| Startseite V1 | startseite/index.html, home.js, home.css | Kategorie-Einstieg, Seriensuche, Versionsreiter |
-| Kategorie Rundtöpfe V1 | kategorie-rundtoepfe/index.html, category.css, category.js, catalog.js | Serienfolge und Filter nach XD, Quellen in SOURCE.md; VCG V12 als lokales Ziel |
+| Startseite V2 | startseite/index.html, home-v2.js/css; home.css | Suchbares Dropdown, Kategorie-V2-Einstieg; V1 nutzt home.js |
+| Kategorie Rundtöpfe V2 | kategorie-rundtoepfe/index.html, category-v2.js/css, category-request.js; category.css, catalog.js | Sticky-Ergebnisse, Karten-CTAs, VCG V13; V1 nutzt category.js |
 | Bereiche/Versionsauswahl | version-switch.js; index.html, bp/index.html, st/index.html | Aktuell + Archive |
 | cm/inch-Anzeige | measurements.js (VCG), rectangular-measurements.js (BP/ST), measurements.css | Aktuelle Seiten; Quelldaten/Filterwerte und Archive erhalten |
 | VCG-Daten/Filter/Grundfunktionen | data.js, app.js | Aktuelle Ergänzungen können Renderer ersetzen |
 | Aktuelle VCG-Zeile/Technik | latest.js, technical.js, technical.css, v4.css | v8.js und späte CSS-Regeln |
-| VCG-Kacheln/Zeiger/Tray-Fortschritt | v8.js, v8.css, certificates.js | Auswahl und Listen in v3.js |
+| VCG-Kacheln/Zeiger/Tray-Fortschritt | v8.js, v8.css, certificates.js | V13-Auswahl in v13-selection.js; Archiv/Basis in v3.js |
 | BP-Maße/Filter/Zeilen/Daten | bp/app.js, bp/data.js, bp/styles.css, bp/v2.css | bp/review-update.* |
 | BP-CC-Hilfe/Listenleiste/Produktnavigation | bp/review-update.js, bp/review-update.css | Shared Listen und setCollapsed |
-| Gemeinsame Listen | v3.js, v3.css | VCG, BP und ST samt Cachebuster |
+| VCG V13 Listen/Anfrage/Merkliste | v13-selection.js, v13-request.js, v13-journey.js/css | Nur V13; Basisdateien bleiben für BP/ST/Zubehör/Archive unverändert |
+| Gemeinsame Listen | v3.js, v3.css | Übrige PDPs und VCG V12 |
 | Gemeinsame aktuelle Anfrage | inline-request.js, inline-request.css, request-form.css | VCG V12, BP V6, ST V1; Mengen je Artikel-/Farb-Schlüssel, Checkout-Vertrag in v3.js |
 | ST-Seite / Originaldaten | st/index.html, app.js, data.js, styles.css, interaction.js | source-data.json, asset-manifest.json, SOURCE.md; keine BP-Zellmaße |
 | Fluchten/automatisches Einklappen | catalog-xd.js, catalog-xd.css | Alle drei aktuellen Bereiche |
@@ -519,7 +530,7 @@ Nicht für jede Textkorrektur die gesamte Anwendung erneut prüfen. Betroffene F
 | Rechner | CTA-Pflicht; richtige Vorbelegung; Kontrollwerte; Ausrichtungswechsel; Einheiten; Reset; Fehler; Schließen/Escape/Fokus |
 | Versionierung | Altes und neues Routing; drei Kategorien; relative Bilder, Fonts und Skripte |
 | Geteiltes CSS/JS | VCG, BP und ST; Desktop und mindestens eine schmale Ansicht |
-| Filter/Sticky-Listen | Linker Filter in beiden Zuständen statisch; rechte Listen unverändert am Anfang/Mitte/Ende der SKU-Liste und nach Höhenänderung begrenzt; mobile Schnellzugriffe erhalten |
+| Filter/Sticky-Listen | VCG V13: links beide Zustände ab 701 px und mobil kompakt sticky bis zum SKU-Ende; übrige PDPs links statisch; rechte Listen unverändert am Anfang/Mitte/Ende der SKU-Liste und nach Höhenänderung begrenzt; mobile Schnellzugriffe erhalten |
 | Empfehlungsblock | Linke/rechte Außenkante und Überschrift bündig mit SKU-Spalte, bei beiden Filterzuständen und schmalen Breiten |
 
 Geeignete Breiten für Layoutänderungen: 390, 768, 1440 px, jeweils relevante Filter-/Panelzustände. Rechner zusätzlich 1280 × 720. Nicht nur die Seitenbreite messen: überlappende Labels, abgeschnittene CTAs, unsichtbare Siegel und verdeckte Elemente können auch ohne horizontales Seitenscrollen auftreten.
