@@ -34,11 +34,18 @@ Die aktuellen Produktdetail-Entwürfe enthalten die rechten Listen für Muster, 
 
 ## Changelog
 
+### 02.12.2026 · Korrekturen in Kategorie V2 und VCG V13
+
+- Kategoriekacheln: „Muster anfordern“ ohne „Jetzt“.
+- VCG-Filter: volle natürliche Höhe ohne eigenen Scrollbalken oder abgeschnittene Gruppen. Lange Filter scrollen mit der Seite bis zum unteren Ende und laufen danach innerhalb des SKU-Bereichs mit. Bei kurzen SKU-Listen darf der vollständig geöffnete Filter darunter hinausreichen.
+- Große Merkliste: „Abbrechen“, „Musteranfrage öffnen“ und „Angebotsanfrage öffnen“ sind einheitlich 38 px hoch; der bisherige obere Abstand von „Abbrechen“ entfällt.
+- Die aktuellen Versionen V2/V13 wurden aktualisiert; keine neue Version.
+
 ### 02.12.2026 · Journey: Startseite V2, Kategorie V2 und VCG V13
 
 - Seriensuche: alle sechs Hauptkategorien, vorhandene Rundtopfserien und die weiteren Dummy-Produktbereiche ergänzt. Direkt im Feld nach Kategorie oder Serie suchen; „M-A-K“ findet MAK. Leere Treffer, Tastaturwahl und getrennte Auswahl-/Suchaktion unterstützt.
 - Kategorie V2: kurze Trefferlisten laufen bis zum Filterende mit; lange Raster dürfen den Filter überragen. Jede Serienkarte erhält nebeneinander magentafarbene Muster-/Angebotsbuttons mit einer Inline-Demoanfrage und Auswahl eines vorhandenen Artikels/Farbtons.
-- VCG V13: linker Filter ausgeklappt und kompakt auf Desktop/Tablet bis zum letzten SKU sticky, mit internem Scrollen bei langen Filtern. Mobil bleibt der aufgeklappte Filter oberhalb der Artikel; die kompakte Leiste läuft innerhalb der SKU-Liste mit.
+- VCG V13: linker Filter ausgeklappt und kompakt auf Desktop/Tablet bis zum letzten SKU sticky, ohne internen Scrollbereich; lange Filter werden vollständig nach unten dargestellt. Mobil bleibt der aufgeklappte Filter oberhalb der Artikel; die kompakte Leiste läuft innerhalb der SKU-Liste mit.
 - „Merkliste aufrufen“ öffnet eine große Ansicht am Formularplatz, mit Produktbildern, Farbnamen, eindeutigen Muster-/Angebotsaktionen, X und Abbrechen. V13 merkt die Artikel-/Farbschlüssel lokal im Browser, ohne JSON-Download.
 - Geöffnete Anfragen übernehmen neue Artikel und Anfragearten automatisch. Mengen und Kontakt-/Adressentwürfe bleiben erhalten; Anfrageart und Mengen werden je Artikel geführt. Nach dem Dummy-Abschluss werden nur die abgeschlossenen Muster-/Angebotsvormerkungen freigegeben; Merklistenartikel bleiben erneut anfragbar.
 - Startseite V1, Kategorie V1 und VCG V12 als unveränderte HTML-Einstiege erhalten; neue Funktionen liegen in eigenen V2-/V13-Dateien. Der Versionswechsel erhält Queryparameter und Artikelanker.

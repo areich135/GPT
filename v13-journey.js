@@ -30,4 +30,22 @@
   document.addEventListener('teku:selection-change',()=>{if(!host.hidden)render();});
   document.addEventListener('teku:request-open',()=>{host.hidden=true;column.prepend(request);});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!host.hidden&&!document.querySelector('#modal').open){event.preventDefault();close();}});
+  // The full filter scrolls with the page; no inner scroller or clipped groups.
+  // Tall filters reach their bottom before they stick within the SKU boundary.
+  const filter=document.querySelector('.filters');
+  const filterHost=filter.closest('.filter-sticky-host');
+  let filterFrame;
+  function measureFilter(){
+    filterFrame=null;
+    if(!filter.getClientRects().length)return;
+    const gap=innerWidth<=700?12:20;
+    const height=filter.offsetHeight;
+    filterHost.style.setProperty('--filter-content-height',height+'px');
+    filterHost.style.setProperty('--filter-sticky-top',Math.min(gap,innerHeight-height-gap)+'px');
+  }
+  function scheduleFilter(){if(!filterFrame)filterFrame=requestAnimationFrame(measureFilter);}
+  const filterObserver=new ResizeObserver(scheduleFilter);
+  filterObserver.observe(filter);
+  addEventListener('resize',scheduleFilter,{passive:true});
+  scheduleFilter();
 })();

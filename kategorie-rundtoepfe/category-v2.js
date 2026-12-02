@@ -273,7 +273,7 @@
     card.classList.add('series-tile-link');
     const actions = document.createElement('div');
     actions.className = 'series-actions';
-    for (const [type, label] of [['sample', 'Jetzt Muster anfordern'], ['offer', 'Angebot anfordern']]) {
+    for (const [type, label] of [['sample', 'Muster anfordern'], ['offer', 'Angebot anfordern']]) {
       const button = document.createElement('button');
       button.type = 'button';button.textContent = label;
       button.dataset.categoryRequest = type;
